@@ -1,0 +1,283 @@
+{
+  "_comment": "원본·후보 목록. scripts/fetch_sources.py가 이 목록대로 sources/<id>/에 내려받는다(sources/는 커밋하지 않는다). build 표시가 있는 것은 글꼴이나 웹 꾸러미를 만드는 데 드는 것이고 나머지는 비교 · 시험에 쓴 후보다. 판은 고정하고, 새 판은 --check-latest로 확인한 뒤 손으로 올린다.",
+  "sources": [
+    {
+      "id": "allo",
+      "build": true,
+      "name": "Allo",
+      "role": "target",
+      "version": "1.2.5",
+      "github": "joshpuckett/allo",
+      "files": [
+        {
+          "url": "https://github.com/joshpuckett/allo/releases/download/v1.2.5/Allo-1.2.5.zip",
+          "unzip": true
+        }
+      ]
+    },
+    {
+      "id": "geist",
+      "name": "Geist (Sans·Serif·Mono)",
+      "role": "target",
+      "version": "1.9.2",
+      "github": "vercel/geist-font",
+      "files": [
+        {
+          "url": "https://github.com/vercel/geist-font/releases/download/v1.9.2/geist-font-v1.9.2.zip",
+          "unzip": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/vercel/geist-font/v1.9.2/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "pretendard",
+      "build": true,
+      "name": "Pretendard",
+      "role": "sans",
+      "version": "1.3.9",
+      "github": "orioncactus/pretendard",
+      "files": [
+        {
+          "url": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip",
+          "unzip": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "pretendardjp",
+      "build": true,
+      "name": "Pretendard JP",
+      "role": "hanja",
+      "version": "1.3.9",
+      "github": "orioncactus/pretendard",
+      "files": [
+        {
+          "url": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/PretendardJP-1.3.9.zip",
+          "unzip": true
+        }
+      ]
+    },
+    {
+      "id": "koreanslices",
+      "build": true,
+      "name": "한국어 웹 글자 묶음의 정의(Google Fonts)",
+      "role": "slices",
+      "version": "80f8e537a43ff6754810666709740dc18de8a17f",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/googlefonts/nam-files/80f8e537a43ff6754810666709740dc18de8a17f/slices/korean_default.txt"
+        }
+      ]
+    },
+    {
+      "id": "suit",
+      "name": "SUIT",
+      "role": "sans",
+      "version": "2.0.5",
+      "github": "sun-typeface/SUIT",
+      "files": [
+        {
+          "url": "https://github.com/sun-typeface/SUIT/releases/download/v2.0.5/SUIT-Variable-ttf.zip",
+          "unzip": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sun-typeface/SUIT/v2.0.5/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "nanumsquareneo",
+      "name": "나눔스퀘어 네오",
+      "role": "sans",
+      "version": "naver-2026-11-30",
+      "files": [
+        {
+          "url": "https://campaign.naver.com/nanumsquare_neo/download/NaverNanumSquareNeo.zip",
+          "unzip": true
+        }
+      ]
+    },
+    {
+      "id": "wantedsans",
+      "name": "Wanted Sans",
+      "role": "sans",
+      "version": "1.0.3",
+      "github": "wanteddev/wanted-sans",
+      "files": [
+        {
+          "url": "https://github.com/wanteddev/wanted-sans/releases/download/v1.0.3/WantedSans-1.0.3.zip",
+          "unzip": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wanteddev/wanted-sans/v1.0.3/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "lineseed",
+      "name": "LINE Seed Sans KR",
+      "role": "sans",
+      "version": "seed.line.me-2026-02-06",
+      "files": [
+        {
+          "url": "https://seed.line.me/src/images/fonts/LINE_Seed_Sans_KR.zip",
+          "unzip": true
+        }
+      ]
+    },
+    {
+      "id": "paperlogy",
+      "name": "페이퍼로지",
+      "role": "sans",
+      "version": "1.001",
+      "github": "Freesentation/paperlogy",
+      "files": [
+        {
+          "url": "https://github.com/Freesentation/paperlogy/raw/27061009bea914e2c1d847797631e4897f10cc32/Paperlogy-1.001.zip",
+          "unzip": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Freesentation/paperlogy/27061009bea914e2c1d847797631e4897f10cc32/OFL%20license.txt"
+        }
+      ]
+    },
+    {
+      "id": "notosanskr",
+      "name": "Noto Sans KR (본고딕 KR)",
+      "role": "sans",
+      "version": "google-fonts-4efc277",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/4efc2774c63917927efe769ca845def6bd6debae/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/4efc2774c63917927efe769ca845def6bd6debae/ofl/notosanskr/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "notoserifkr",
+      "name": "Noto Serif KR (본명조 KR)",
+      "role": "serif",
+      "version": "google-fonts-d58d8d9",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/d58d8d9f1c5c68363f51f4696bb79af59bc7cf0e/ofl/notoserifkr/NotoSerifKR%5Bwght%5D.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/beff1d8226e598dfaf06f9f8312c01021f70e9d2/ofl/notoserifkr/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "maruburi",
+      "name": "마루부리",
+      "role": "serif",
+      "version": "naver",
+      "files": [
+        {
+          "url": "https://hangeul.pstatic.net/hangeul_static/webfont/zips/maruburi.zip",
+          "unzip": true
+        }
+      ]
+    },
+    {
+      "id": "hahmlet",
+      "name": "함렛",
+      "role": "serif",
+      "version": "google-fonts-afb3b94",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/afb3b9481d0a9a6be66bd779417b48ebcfd437bc/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/df3bab6722947cce9f7da9badc388f0ad9cb7a23/ofl/hahmlet/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "songmyung",
+      "name": "송명",
+      "role": "serif",
+      "version": "google-fonts-16680f8",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/16680f8688ffcd467d2eb2146a9ce0343404581d/ofl/songmyung/SongMyung-Regular.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/16680f8688ffcd467d2eb2146a9ce0343404581d/ofl/songmyung/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "diphylleia",
+      "name": "산하엽(Diphylleia)",
+      "role": "serif",
+      "version": "google-fonts-469bc26",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/469bc26642cbceaf94df097f0f7850bd43f1d4ba/ofl/diphylleia/Diphylleia-Regular.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/c394705361b564a50ac5d750809696eac848e12a/ofl/diphylleia/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "jejumyeongjo",
+      "name": "제주명조",
+      "role": "serif",
+      "version": "google-fonts-90abd17",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/90abd17b4f97671435798b6147b698aa9087612f/ofl/jejumyeongjo/JejuMyeongjo-Regular.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/49fbebd3dc75d42fe72c4a3eef6524f8fcc335fd/ofl/jejumyeongjo/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "gowunbatang",
+      "name": "고운바탕",
+      "role": "serif",
+      "version": "google-fonts-539f6c4",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/539f6c4bb51e9b328dd5826bcbf2fd9b1ce56e19/ofl/gowunbatang/GowunBatang-Regular.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/539f6c4bb51e9b328dd5826bcbf2fd9b1ce56e19/ofl/gowunbatang/GowunBatang-Bold.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/539f6c4bb51e9b328dd5826bcbf2fd9b1ce56e19/ofl/gowunbatang/OFL.txt"
+        }
+      ]
+    },
+    {
+      "id": "nanummyeongjo",
+      "name": "나눔명조",
+      "role": "serif",
+      "version": "google-fonts-88c1e20",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/88c1e20fc00d7119afe4d4be3227cf3853ede956/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/88c1e20fc00d7119afe4d4be3227cf3853ede956/ofl/nanummyeongjo/NanumMyeongjo-Bold.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/88c1e20fc00d7119afe4d4be3227cf3853ede956/ofl/nanummyeongjo/NanumMyeongjo-ExtraBold.ttf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/90abd17b4f97671435798b6147b698aa9087612f/ofl/nanummyeongjo/OFL.txt"
+        }
+      ]
+    }
+  ]
+}

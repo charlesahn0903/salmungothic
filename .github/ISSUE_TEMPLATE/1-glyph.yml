@@ -1,0 +1,31 @@
+name: 글자 문제 (Glyph issue)
+description: 글자의 모양, 간격, 높이에 문제가 있을 때 (Problems with shape, spacing or height)
+title: "[글자] "
+labels: [bug]
+body:
+  - type: input
+    id: glyph
+    attributes:
+      label: 글자 (Character)
+      placeholder: 예) 삶
+    validations:
+      required: true
+  - type: input
+    id: style
+    attributes:
+      label: 굵기와 둥글기 (Weight and roundness)
+      placeholder: 예) 굵기 700, 둥글기 50
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 내용 (Description)
+      description: 스크린샷을 함께 올려 주시면 큰 도움이 됩니다. (A screenshot helps a lot.)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 글꼴 버전과 사용한 앱 (Font version and app)
+      placeholder: 예) 0.1.0, Figma

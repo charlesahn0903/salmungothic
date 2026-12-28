@@ -1,0 +1,15 @@
+name: 제안 (Suggestion)
+description: 필요한 글자나 기능이 있을 때 (Missing characters or features)
+title: "[제안] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 필요한 글자나 기능 (Character or feature)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 사용할 곳 (Use case)

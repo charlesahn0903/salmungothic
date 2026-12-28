@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<!-- scripts/build_specimens.py가 이 틀에 글꼴 조각과 측정값을 넣어 specimens/<대상>.html을 만든다. 이 파일을 직접 열지 않는다. -->
+<style>
+/*__FONTFACES__*/
+
+/*__SHARED_CSS__*/
+
+nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-right: auto; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); }
+.legend span { white-space: nowrap; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--c); vertical-align: middle; margin-right: 5px; }
+.legend span.dot::before { border-top-style: dotted; }
+
+main { padding: 8px 20px 80px; }
+section { padding: 28px 0 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 96px; }
+.shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+h2 { font-size: 17px; font-weight: 600; margin: 0 auto 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip b { color: var(--fg); font-weight: 600; }
+h3 { font-size: 12px; font-weight: 500; color: var(--muted); margin: 18px 0 4px; }
+
+.row { display: flex; align-items: stretch; }
+.lab { flex: none; width: 44px; padding-top: 6px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.lab.wide { width: 148px; color: var(--muted); }
+.scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.ink { position: relative; display: inline-block; min-width: 100%; white-space: nowrap; line-height: normal; padding: 0 4px; }
+.ink .t { position: relative; z-index: 1; }
+.probe { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.g { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--c); opacity: .75; pointer-events: none; }
+.g.hg { border-top-style: dotted; opacity: .9; }
+body.noguides .g { display: none; }
+
+.spec { font-weight: var(--wght); font-variation-settings: var(--fvs); font-optical-sizing: var(--optical); font-feature-settings: normal; }
+.ladder .ink { font-variation-settings: var(--fvs); font-optical-sizing: var(--optical); }
+@media (max-width: 640px) {
+  header { position: static; }
+  .bar, main { padding-left: 14px; padding-right: 14px; }
+  .lab.wide { width: 92px; }
+  .para.spec { margin-left: 0; }
+}
+.para { font-size: 16px; line-height: 1.7; max-width: 42em; margin: 6px 0 4px 44px; white-space: normal; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar" id="controls"><h1></h1></div>
+  <div class="bar"><nav id="nav"></nav>
+    <div class="legend">
+      <span style="--c: var(--g-cap)">대문자 높이</span>
+      <span style="--c: var(--g-x)">소문자 높이</span>
+      <span style="--c: var(--g-base)">기준선</span>
+      <span class="dot" style="--c: var(--g-hg)">한글 평균 위·아래</span>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+const D = /*__DATA__*/null;
+const S = { wght: 400, ROND: 50, opsz: null, ELSH: 0, sample: 0, guides: true };
+const T = D.target;
+const generic = D.page === "geist-serif" ? "serif" : "sans-serif";
+
+// 대상 글꼴에는 한글이 없으므로 '대상만' 줄의 한글은 운영체제가 고른 대체 글꼴로 나온다.
+// 이 기기에 설치된 한글 시스템 글꼴 중 그 대체 글꼴과 픽셀이 같은 것을 찾아 이름을 보인다(못 찾으면 '시스템 대체 글꼴').
+const SYSTEM_HANGUL = {
+  "sans-serif": ["Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "Gulim", "Dotum", "UnDotum"],
+  "serif": ["AppleMyungjo", "Apple SD Gothic Neo", "Batang", "Noto Serif CJK KR", "Noto Serif KR", "NanumMyeongjo", "UnBatang", "Malgun Gothic", "Noto Sans CJK KR"],
+};
+function detectFallback() {
+  const cv = document.createElement("canvas");
+  cv.width = 640; cv.height = 64;
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  const draw = (font, text) => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.font = `40px ${font}`; ctx.textBaseline = "alphabetic"; ctx.fillText(text, 4, 48);
+    return ctx.getImageData(0, 0, cv.width, cv.height).data;
+  };
+  const same = (a, b) => { for (let i = 3; i < a.length; i += 4) if (a[i] !== b[i]) return false; return true; };
+  // 설치 여부: 라틴 글자가 고정폭 기본 글꼴과 다르게 그려지면 설치된 것이다(없는 이름은 기본 글꼴로 떨어진다).
+  const latin = "Hamburg 0123", mono = draw("monospace", latin);
+  const hangul = "한글을 더합니다 가나다 읽는 빛", fb = draw(generic, hangul);
+  for (const name of SYSTEM_HANGUL[generic]) {
+    if (same(draw(`"${name}", monospace`, latin), mono)) continue;
+    if (same(draw(`"${name}"`, hangul), fb)) return name;
+  }
+  return null;
+}
+const FALLBACK = detectFallback();
+const baseName = `${T.name} + ${FALLBACK ?? "시스템 대체 글꼴"}`;
+
+/*__SHARED_JS__*/
+const stack = (c) => c && c.built ? `"${c.css}", ${generic}` : `"${T.css}"${c ? `, "${c.css}"` : ""}, ${generic}`;
+const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v)) ? "-" : v.toFixed(d);
+
+// CSS 글꼴 짝짓기 규칙(굵기)대로, 고정 굵기 글꼴에서 실제로 쓰일 굵기를 고른다.
+function matchWeight(ws, w) {
+  if (ws.includes(w)) return w;
+  const asc = [...ws].sort((a, b) => a - b), desc = [...asc].reverse();
+  if (w >= 400 && w <= 500) {
+    return asc.find((x) => x > w && x <= 500) ?? desc.find((x) => x < w) ?? asc.find((x) => x > 500);
+  }
+  if (w < 400) return desc.find((x) => x <= w) ?? asc[0];
+  return asc.find((x) => x >= w) ?? desc[0];
+}
+// 잰 굵기(100 단위) 사이를 선형 보간한다. 잰 범위 밖이면 끝값.
+function interp(map, w) {
+  const ks = Object.keys(map).map(Number).sort((a, b) => a - b);
+  if (!ks.length) return null;
+  if (w <= ks[0]) return map[ks[0]];
+  if (w >= ks.at(-1)) return map[ks.at(-1)];
+  for (let i = 0; i < ks.length - 1; i++) {
+    const a = ks[i], b = ks[i + 1];
+    if (w >= a && w <= b) return map[a] + (map[b] - map[a]) * (w - a) / (b - a);
+  }
+  return null;
+}
+function effectiveWeight(f, w) {
+  if (f.variable) {
+    const ax = f.axes.find((a) => a.tag === "wght");
+    return ax ? Math.min(Math.max(w, ax.min), ax.max) : 400;
+  }
+  return matchWeight(f.weights, w);
+}
+
+// ── 조절 막대 ──
+function slider(key, label, min, max, step, value, extra) {
+  return makeSlider(label, min, max, step, value, (v) => { S[key] = v; apply(); }, extra);
+}
+function buildControls() {
+  const bar = document.getElementById("controls");
+  bar.querySelector("h1").textContent = D.title;
+  if (D.axes.includes("ELSH")) {
+    const inst = T.instances.filter((i) => "ELSH" in i.coords);
+    const seg = h("div", { class: "seg" });
+    const s = slider("ELSH", "점 모양(ELSH)", 0, 100, 1, 0);
+    const sync = () => seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === S.ELSH));
+    for (const i of inst) seg.append(h("button", { "data-v": i.coords.ELSH,
+      onclick: () => { S.ELSH = i.coords.ELSH; s.input.value = S.ELSH; s.out.textContent = S.ELSH; apply(); } }, i.name));
+    s.input.addEventListener("input", sync);
+    bar.append(s.el, seg);
+    apply.hooks.push(sync);
+  }
+  if (D.axes.includes("wght")) bar.append(slider("wght", D.page === "geist-serif" ? "한글 굵기" : "굵기", 100, 900, 1, 400).el);
+  if (D.axes.includes("ROND")) bar.append(slider("ROND", "둥근 정도", 0, 100, 1, 50).el);
+  if (D.axes.includes("opsz")) {
+    const ax = T.axes.find((a) => a.tag === "opsz");
+    const auto = h("button", { class: "btn", "aria-pressed": "true" }, "자동");
+    const s = slider("opsz", "opsz", ax.min, ax.max, 0.5, ax.default, auto);
+    s.input.disabled = true; s.out.textContent = "";
+    auto.addEventListener("click", () => {
+      const on = auto.getAttribute("aria-pressed") !== "true";
+      auto.setAttribute("aria-pressed", on);
+      s.input.disabled = on;
+      S.opsz = on ? null : +s.input.value;
+      s.out.textContent = on ? "" : s.input.value;
+      apply();
+    });
+    s.input.addEventListener("input", () => { S.opsz = +s.input.value; });
+    bar.append(s.el);
+  }
+  const seg = h("div", { class: "seg", "aria-label": "문장" });
+  D.samples.forEach((t, i) => seg.append(h("button", { title: t, "aria-pressed": i === 0,
+    onclick: () => { S.sample = i; seg.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); renderSamples(); } }, `문장 ${i + 1}`)));
+  bar.append(seg);
+  const g = h("button", { class: "btn", "aria-pressed": "true",
+    onclick: () => { S.guides = !S.guides; g.setAttribute("aria-pressed", S.guides); document.body.classList.toggle("noguides", !S.guides); } }, "기준선");
+  bar.append(g);
+}
+
+// ── 줄 ──
+function row(labelText, fam, size, text, { wide = false, weight = null, cls = "spec" } = {}) {
+  const t = h("span", { class: "t" }, text);
+  const ink = h("div", { class: "ink" }, h("span", { class: "probe" }), t);
+  const r = h("div", { class: "row " + cls, style: `font-family:${stack(fam)};font-size:${size}px;${weight ? `font-weight:${weight};` : ""}` },
+    h("div", { class: "lab" + (wide ? " wide" : ""), style: "font-size:12px;font-weight:400;font-family:var(--ui)" }, labelText),
+    h("div", { class: "scroll" }, ink));
+  r._fam = fam; r._size = size; r._ink = ink; r._text = t;
+  return r;
+}
+const sampleRows = [];
+function section(fam) {
+  const id = fam ? fam.id : "base";
+  const title = fam ? fam.name : (FALLBACK ? `${baseName} (한글은 시스템 대체 글꼴)` : baseName);
+  const chips = h("div", { class: "chips" });
+  const sec = h("section", { id }, h("div", { class: "shead" }, h("h2", {}, title), chips));
+  sec._chips = chips; sec._fam = fam;
+  sec.append(h("h3", {}, "크기"));
+  for (const size of D.sizes) {
+    const r = row(String(size), fam, size, D.samples[S.sample]);
+    sampleRows.push(r); sec.append(r);
+  }
+  sec.append(h("h3", {}, "굵기"));
+  for (const w of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
+    sec.append(row(String(w), fam, D.ladderSize, D.ladder, { weight: w, cls: "ladder" }));
+  }
+  sec.append(h("h3", {}, "문단 16"));
+  sec.append(h("p", { class: "para spec", style: `font-family:${stack(fam)}` }, D.samples.join(" ")));
+  return sec;
+}
+function overview() {
+  const sec = h("section", { id: "overview" }, h("div", { class: "shead" }, h("h2", {}, "한눈에"), h("div", { class: "chips" })));
+  sec.append(row(baseName, null, D.ladderSize, D.samples[S.sample], { wide: true }));
+  for (const c of D.candidates) {
+    const r = row(c.name, c, D.ladderSize, D.samples[S.sample], { wide: true });
+    sampleRows.push(r); sec.append(r);
+  }
+  sampleRows.push(sec.querySelector(".row"));
+  return sec;
+}
+function renderSamples() {
+  for (const r of sampleRows) r._text.textContent = D.samples[S.sample];
+  layout();
+}
+
+// ── 기준선 ──
+function guides(r) {
+  r._ink.querySelectorAll(".g").forEach((g) => g.remove());
+  const base = r._ink.querySelector(".probe").getBoundingClientRect().top - r._ink.getBoundingClientRect().top;
+  const s = r._size;
+  const line = (y, c, cls = "") => r._ink.append(h("div", { class: "g " + cls, style: `top:${y}px;--c:var(${c})` }));
+  // opsz가 있는 대상(Allo)은 opsz에 따라 소문자 높이가 바뀐다. 자동이면 글자 크기(px)가 곧 opsz 값이다.
+  let xh = T.xh, cap = T.cap;
+  const ox = T.axes.find((a) => a.tag === "opsz");
+  if (ox && Object.keys(T.opsz).length) {
+    const o = S.opsz ?? Math.min(Math.max(s, ox.min), ox.max);
+    xh = interp(Object.fromEntries(Object.entries(T.opsz).map(([k, v]) => [k, v.xh])), o);
+    cap = interp(Object.fromEntries(Object.entries(T.opsz).map(([k, v]) => [k, v.cap])), o);
+  }
+  line(base, "--g-base");
+  line(base - xh * s, "--g-x");
+  line(base - cap * s, "--g-cap");
+  const f = r._fam;
+  if (f && f.hangulTop !== null) {
+    line(base - f.hangulTop * s, "--g-hg", "hg");
+    line(base - f.hangulBottom * s, "--g-hg", "hg");
+  }
+}
+function layout() { document.querySelectorAll(".row").forEach(guides); }
+
+// ── 수치(굵기·축에 따라 바뀌는 것) ──
+const probeBox = h("div", { style: "position:absolute;left:-9999px;top:0;visibility:hidden" });
+function lineHeight(fam, text) {
+  const d = h("div", { class: "spec", style: `font-family:${stack(fam)};font-size:100px;line-height:normal;white-space:nowrap` }, text);
+  probeBox.append(d);
+  const v = d.getBoundingClientRect().height;
+  d.remove();
+  return v;
+}
+function chips(sec) {
+  const c = sec._fam;
+  const el = sec._chips;
+  el.textContent = "";
+  const add = (label, val) => el.append(h("span", { class: "chip" }, label, " ", h("b", {}, val)));
+  const latinOnly = lineHeight(null, "Hxp");
+  if (!c) { add("줄 높이(normal)", `${fmt(latinOnly / 100)}em`); return; }
+  const mixed = lineHeight(c, "Hxp 한글");
+  const tw = effectiveWeight(T, S.wght);
+  const cw = effectiveWeight(c, S.wght);
+  const lStem = T.stemL[tw] ?? interp(T.stemL, tw);
+  const iStem = c.variable ? interp(c.stemI, cw) : c.stemI[cw];
+  add(c.variable ? "가변" : "고정", c.variable ? c.axes.map((a) => `${a.tag} ${a.min}-${a.max}`).join(" · ") : c.weights.join("·"));
+  add("음절", c.syllables?.toLocaleString() ?? "-");
+  add("한글 높이 ÷ 대문자", fmt((c.hangulTop - c.hangulBottom) / T.cap));
+  add("중심 차", `${Math.round(((c.hangulTop + c.hangulBottom) / 2 - T.cap / 2) * 1000)}`);
+  add(`ㅣ ÷ l (${c.variable ? Math.round(cw) : cw})`, fmt(iStem / lStem));
+  add("줄 높이 차", `${(mixed - latinOnly) >= 0 ? "+" : ""}${fmt((mixed - latinOnly) / 100)}em`);
+  if (c.rfn) add("", c.rfn);
+}
+
+function apply() {
+  const root = document.documentElement.style;
+  root.setProperty("--wght", S.wght);
+  const fvs = [];
+  if (D.axes.includes("ROND")) fvs.push(`"ROND" ${S.ROND}`);
+  if (D.axes.includes("opsz") && S.opsz !== null) fvs.push(`"opsz" ${S.opsz}`);
+  if (D.axes.includes("ELSH")) fvs.push(`"ELSH" ${S.ELSH}`);
+  root.setProperty("--fvs", fvs.length ? fvs.join(", ") : "normal");
+  root.setProperty("--optical", S.opsz === null ? "auto" : "none");
+  apply.hooks.forEach((f) => f());
+  document.querySelectorAll("section").forEach((s) => { if ("_fam" in s) chips(s); });
+  layout();
+}
+apply.hooks = [];
+
+// ── 시작 ──
+buildControls();
+const main = document.getElementById("main");
+document.body.append(probeBox);
+main.append(overview());
+const nav = document.getElementById("nav");
+nav.append(h("a", { href: "#overview" }, "한눈에"), h("a", { href: "#base" }, baseName));
+main.append(section(null));
+for (const c of D.candidates) { main.append(section(c)); nav.append(h("a", { href: `#${c.id}` }, c.name)); }
+document.fonts.ready.then(apply);
+window.addEventListener("resize", layout);
+apply();
+</script>
+</body>
+</html>

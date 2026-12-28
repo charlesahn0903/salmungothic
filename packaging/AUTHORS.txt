@@ -1,0 +1,7 @@
+{{FAMILY}} Project Authors
+{{LINE}}
+
+The copyright notice "Copyright … The {{FAMILY}} Project Authors" in OFL.txt refers to the people listed here.
+The authors of the fonts that {{FAMILY}} is made from are listed in FONTLOG.txt, and their copyright notices are in OFL.txt.
+
+  {{MAKER}}

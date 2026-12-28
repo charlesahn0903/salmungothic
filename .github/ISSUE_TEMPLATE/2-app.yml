@@ -1,0 +1,42 @@
+name: 설치 및 사용 문제 (Installation or app issue)
+description: 설치, 앱, 인쇄, PDF, 웹에서 문제가 있을 때 (Problems with installation, apps, printing, PDF or web)
+title: "[사용] "
+labels: [bug]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: 앱과 버전 (App and version)
+      placeholder: 예) Microsoft Word 16, Safari 27
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 운영체제 (Operating system)
+      placeholder: 예) Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: file
+    attributes:
+      label: 사용한 글꼴 (Font files)
+      options:
+        - 굵기별 글꼴 TTF (Static TTF)
+        - 굵기별 글꼴 OTF (Static OTF)
+        - 가변 글꼴 (Variable font)
+        - 웹폰트 (Web fonts)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 내용 (Description)
+      description: 스크린샷을 함께 올려 주시면 큰 도움이 됩니다. (A screenshot helps a lot.)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 글꼴 버전 (Font version)
+      placeholder: 예) 0.1.0

@@ -1,0 +1,177 @@
+{
+  "allo/Allo-1.2.5.zip": {
+    "url": "https://github.com/joshpuckett/allo/releases/download/v1.2.5/Allo-1.2.5.zip",
+    "sha256": "301c3bb758b13d5c4f1031a8f41642d2cd3132ec10540f6df68cc80afa5eb5a5",
+    "bytes": 5782692
+  },
+  "diphylleia/Diphylleia-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/469bc26642cbceaf94df097f0f7850bd43f1d4ba/ofl/diphylleia/Diphylleia-Regular.ttf",
+    "sha256": "a0f505e19758bbe69da3e1cdd89fac74e69e851aa82195a61c861bcee7a53293",
+    "bytes": 1947768
+  },
+  "diphylleia/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/c394705361b564a50ac5d750809696eac848e12a/ofl/diphylleia/OFL.txt",
+    "sha256": "9279f4143833810493f74b4520c8b8fce2526d9df2da9564ffe897e065e1d461",
+    "bytes": 4488
+  },
+  "geist/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/vercel/geist-font/v1.9.2/OFL.txt",
+    "sha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+    "bytes": 4384
+  },
+  "geist/geist-font-v1.9.2.zip": {
+    "url": "https://github.com/vercel/geist-font/releases/download/v1.9.2/geist-font-v1.9.2.zip",
+    "sha256": "15f066d58dcb99fb10014a49913009fdaf41e464cfb8851a44b44e593c95d3d8",
+    "bytes": 8837264
+  },
+  "gowunbatang/GowunBatang-Bold.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/539f6c4bb51e9b328dd5826bcbf2fd9b1ce56e19/ofl/gowunbatang/GowunBatang-Bold.ttf",
+    "sha256": "dbfcaa646e5831e7478524924f02906f550285a5050699b4e38c9950b3ec4b94",
+    "bytes": 8178712
+  },
+  "gowunbatang/GowunBatang-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/539f6c4bb51e9b328dd5826bcbf2fd9b1ce56e19/ofl/gowunbatang/GowunBatang-Regular.ttf",
+    "sha256": "466c593e7147412e748af4856d5ad14709b5a860bdf62b9c2546f2c5874e9849",
+    "bytes": 8433296
+  },
+  "gowunbatang/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/539f6c4bb51e9b328dd5826bcbf2fd9b1ce56e19/ofl/gowunbatang/OFL.txt",
+    "sha256": "49a57cc769fa9affd6eefb9070a61e3d3f6b757c97cafb15848bc6d1c81acc78",
+    "bytes": 4397
+  },
+  "hahmlet/Hahmlet[wght].ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/afb3b9481d0a9a6be66bd779417b48ebcfd437bc/ofl/hahmlet/Hahmlet%5Bwght%5D.ttf",
+    "sha256": "892bffe530255770a7435226154a02f519055ff6bedf64254f37f21d15a59279",
+    "bytes": 3559144
+  },
+  "hahmlet/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/df3bab6722947cce9f7da9badc388f0ad9cb7a23/ofl/hahmlet/OFL.txt",
+    "sha256": "ddadb10d28a303e3ef3b1f7ec55d3027903b9ec566d2f87d3ee03f3c87c91711",
+    "bytes": 4477
+  },
+  "jejumyeongjo/JejuMyeongjo-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/90abd17b4f97671435798b6147b698aa9087612f/ofl/jejumyeongjo/JejuMyeongjo-Regular.ttf",
+    "sha256": "41dfe08357bf3b57068e07a5ba3ed8d318e2b197324c1e147cb57d43e1028bf7",
+    "bytes": 9606356
+  },
+  "jejumyeongjo/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/49fbebd3dc75d42fe72c4a3eef6524f8fcc335fd/ofl/jejumyeongjo/OFL.txt",
+    "sha256": "6939af7114f0a33c7e6142d4c1320d1bbde11aebe6d8f3c48fc5fb3e0f676a7b",
+    "bytes": 4539
+  },
+  "koreanslices/korean_default.txt": {
+    "url": "https://raw.githubusercontent.com/googlefonts/nam-files/80f8e537a43ff6754810666709740dc18de8a17f/slices/korean_default.txt",
+    "sha256": "100b9a96251ce947eb4475e84a94de9d12ef6cd4b2662f516f2c42014e64807b",
+    "bytes": 876086
+  },
+  "lineseed/LINE_Seed_Sans_KR.zip": {
+    "url": "https://seed.line.me/src/images/fonts/LINE_Seed_Sans_KR.zip",
+    "sha256": "bfc3d5f737a47be1d9fc6cc971d8f78c7b6688f327501b522071f306dcdcf3e1",
+    "bytes": 12466705
+  },
+  "maruburi/maruburi.zip": {
+    "url": "https://hangeul.pstatic.net/hangeul_static/webfont/zips/maruburi.zip",
+    "sha256": "73136e8ddf83c0ef7bd807efeec06393d6d7678487d53672dff9ec93f71d1bd0",
+    "bytes": 6966274
+  },
+  "nanummyeongjo/NanumMyeongjo-Bold.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/88c1e20fc00d7119afe4d4be3227cf3853ede956/ofl/nanummyeongjo/NanumMyeongjo-Bold.ttf",
+    "sha256": "bc9ed8e60d93fe6db054b8fb988481b625f2eef8cb2317ad0e9834681b8fe3f3",
+    "bytes": 3074720
+  },
+  "nanummyeongjo/NanumMyeongjo-ExtraBold.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/88c1e20fc00d7119afe4d4be3227cf3853ede956/ofl/nanummyeongjo/NanumMyeongjo-ExtraBold.ttf",
+    "sha256": "60c0077fce069ba90ae97c0a3679f6eb3712e0ca637bdd0c15b72d335ec46db7",
+    "bytes": 3180888
+  },
+  "nanummyeongjo/NanumMyeongjo-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/88c1e20fc00d7119afe4d4be3227cf3853ede956/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+    "sha256": "7ed9e8653a8ed04285d51dc343ffea6eb3d9c73afc27383ea8929ee4ffd03205",
+    "bytes": 3058408
+  },
+  "nanummyeongjo/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/90abd17b4f97671435798b6147b698aa9087612f/ofl/nanummyeongjo/OFL.txt",
+    "sha256": "8eb1c1019fe7fe6d0b6e7d7bbbba1d9cbdd969d8c5f26455708f6cfb8a77284c",
+    "bytes": 4497
+  },
+  "nanumsquareneo/NaverNanumSquareNeo.zip": {
+    "url": "https://campaign.naver.com/nanumsquare_neo/download/NaverNanumSquareNeo.zip",
+    "sha256": "aba166203bf7637324f1d923bcf9501eb276cfca044c1ad714ba06b1e61a15cc",
+    "bytes": 26666204
+  },
+  "notosanskr/NotoSansKR[wght].ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/4efc2774c63917927efe769ca845def6bd6debae/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
+    "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+    "bytes": 10414588
+  },
+  "notosanskr/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/4efc2774c63917927efe769ca845def6bd6debae/ofl/notosanskr/OFL.txt",
+    "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "bytes": 4388
+  },
+  "notoserifkr/NotoSerifKR[wght].ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/d58d8d9f1c5c68363f51f4696bb79af59bc7cf0e/ofl/notoserifkr/NotoSerifKR%5Bwght%5D.ttf",
+    "sha256": "11f8d5de6f1b79195efba3828aaa2ec95c1178f5ae976fb23c8d53250a9938f3",
+    "bytes": 23795420
+  },
+  "notoserifkr/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/beff1d8226e598dfaf06f9f8312c01021f70e9d2/ofl/notoserifkr/OFL.txt",
+    "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+    "bytes": 4350
+  },
+  "paperlogy/OFL license.txt": {
+    "url": "https://raw.githubusercontent.com/Freesentation/paperlogy/27061009bea914e2c1d847797631e4897f10cc32/OFL%20license.txt",
+    "sha256": "603b2e7ef9effb9037b0b67f0530cacdc05e71a4e569032d7e4d98c2e6763135",
+    "bytes": 4380
+  },
+  "paperlogy/Paperlogy-1.001.zip": {
+    "url": "https://github.com/Freesentation/paperlogy/raw/27061009bea914e2c1d847797631e4897f10cc32/Paperlogy-1.001.zip",
+    "sha256": "6ffa5c8fc7539c61f419dcd2c4dd714556412f2455d26399e83792968c7b23d6",
+    "bytes": 5609426
+  },
+  "pretendard/LICENSE": {
+    "url": "https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE",
+    "sha256": "d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04",
+    "bytes": 4418
+  },
+  "pretendard/Pretendard-1.3.9.zip": {
+    "url": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip",
+    "sha256": "04be351a74d6bf7d60c480a3087e51d185485d35a52023142af1df19eb8c428a",
+    "bytes": 47304526
+  },
+  "pretendardjp/PretendardJP-1.3.9.zip": {
+    "url": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/PretendardJP-1.3.9.zip",
+    "sha256": "8dab678c371a1530106ca643b76b2b80d47653d5ba670b01265b48e4c6615d63",
+    "bytes": 106031565
+  },
+  "songmyung/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/16680f8688ffcd467d2eb2146a9ce0343404581d/ofl/songmyung/OFL.txt",
+    "sha256": "40bd3f35477284c021978816e9d3b8723ff2283fd7065fafaa5bb3004e41b237",
+    "bytes": 4348
+  },
+  "songmyung/SongMyung-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/16680f8688ffcd467d2eb2146a9ce0343404581d/ofl/songmyung/SongMyung-Regular.ttf",
+    "sha256": "7f90ab20250911560212cc5819c7b205f9c6644bb96b65095d89fcae096bbf58",
+    "bytes": 2035300
+  },
+  "suit/LICENSE": {
+    "url": "https://raw.githubusercontent.com/sun-typeface/SUIT/v2.0.5/LICENSE",
+    "sha256": "30d101ee3c35ef629d622d933d261a27b2f60223e0a3b0f36791e569c2b9daa9",
+    "bytes": 4380
+  },
+  "suit/SUIT-Variable-ttf.zip": {
+    "url": "https://github.com/sun-typeface/SUIT/releases/download/v2.0.5/SUIT-Variable-ttf.zip",
+    "sha256": "ba6ae5cce0190698ae7b830886d98e34557b36f688a4f06c833efb267f5157c1",
+    "bytes": 812043
+  },
+  "wantedsans/OFL.txt": {
+    "url": "https://raw.githubusercontent.com/wanteddev/wanted-sans/v1.0.3/OFL.txt",
+    "sha256": "db345ad0216d0b73ba5dd3a540507281da6695f234e0a4e70cf2e1a8f30d4331",
+    "bytes": 4394
+  },
+  "wantedsans/WantedSans-1.0.3.zip": {
+    "url": "https://github.com/wanteddev/wanted-sans/releases/download/v1.0.3/WantedSans-1.0.3.zip",
+    "sha256": "e0734c1e29426d2a6213650383fec37051145fccaed8360c8fe30d75321d98ab",
+    "bytes": 21656532
+  }
+}

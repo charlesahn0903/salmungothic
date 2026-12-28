@@ -1,0 +1,6 @@
+# 글꼴을 만드는 환경의 고정 판(Python 3.9.6, macOS). 판이 다르면 글꼴의 바이트가 달라질 수 있다. 글리프 고르기 · 배열 검사는 HarfBuzz 14.2.0(hb-subset · hb-shape)이 한다.
+brotli==1.2.1
+cffsubr==0.3.0
+fonttools==4.60.2
+pyclipper==1.3.0.post6
+unicodedata2==18.0.0

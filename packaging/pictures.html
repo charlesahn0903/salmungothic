@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- README 맨 위에 두는 그림의 틀. scripts/build_specimens.py pictures가 쓰인 글자만 담은 글꼴을 넣고 화면 없는 크롬으로 찍는다(밝은 바탕 · 어두운 바탕).
+     글은 어느 언어의 안내 문서에나 쓸 수 있게 이름표를 축과 기능의 이름표로만 적는다. A와 P는 견주는 그림에만 쓰는 두 원본이다. 글꼴의 이름은 identity.fill이 채운다. -->
+<meta charset="utf-8">
+<style>
+/*__FONTFACES__*/
+:root { --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --line: #e4e4e7; --card: #f5f5f7; }
+:root.dark { --bg: #0d1117; --fg: #ececee; --muted: #9c9ca3; --line: #262b33; --card: #161b22; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 800px; background: var(--bg); color: var(--fg); font-family: K; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+section { padding: 36px 40px; display: none; flex-direction: column; justify-content: space-between; }
+section.on { display: flex; }
+#type { height: 500px; }
+#features { height: 418px; }
+#why { height: 266px; }
+#cards { height: 348px; }
+#social { width: 1280px; height: 640px; padding: 96px 100px 84px; }
+small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); font-variation-settings: "ROND" 50; font-feature-settings: "tnum" 1; margin-top: 6px; }
+.hero { font-size: 100px; line-height: 1.15; font-weight: 600; white-space: nowrap; margin-left: -2px; }
+.line { font-size: 23px; line-height: 1.5; white-space: nowrap; }
+.row { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; }
+.row b { display: block; font-size: 44px; line-height: 1.2; font-weight: inherit; white-space: nowrap; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; height: 100%; }
+.two div { display: flex; flex-direction: column; justify-content: space-between; }
+.two p { font-size: 51px; line-height: 1.34; font-weight: 600; white-space: nowrap; letter-spacing: 0; }
+.two code { font: 400 12px/1.4 K; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; height: 100%; }
+.card { background: var(--card); padding: 22px 22px 8px; }
+.card h4 { font-size: 15px; line-height: 1.4; font-weight: 600; display: flex; justify-content: space-between; }
+.card h4 i { font-style: normal; font-weight: 400; color: var(--muted); }
+.card em { display: block; font-style: normal; font-size: 40px; line-height: 1.25; font-weight: 700; margin: 6px 0 10px -1px; font-feature-settings: "tnum" 0; }
+.card li { display: flex; justify-content: space-between; font-size: 14px; line-height: 1.4; padding: 8px 0; border-top: 1px solid var(--line); font-feature-settings: "tnum" 1; }
+.card ul { list-style: none; padding: 0; }
+.big { font-size: 156px; line-height: 1.12; font-weight: 600; white-space: nowrap; margin-left: -4px; }
+#social .row b { font-size: 74px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); height: 100%; column-gap: 32px; }
+.grid div { border-top: 1px solid var(--line); padding-top: 12px; }
+.grid small { margin: 0 0 6px; }
+.grid p { font-size: 28px; line-height: 1.32; white-space: nowrap; }
+.grid p:first-of-type { color: var(--muted); }
+</style>
+<section id="type">
+  <p class="hero">{{KOREAN}} {{FAMILY}}</p>
+  <p class="line">다람쥐 헌 쳇바퀴에 타고파. 天地玄黃 宇宙洪荒 0123456789<br>Sphinx of black quartz, judge my vow. “가나다” (Aa) 3시~5시</p>
+  <div class="row" id="weights"></div>
+  <div class="row" id="round" style="font-weight:700"></div>
+</section>
+<section id="features"><div class="grid" id="grid"></div></section>
+<section id="why"><div class="two">
+  <div style="font-family:A,P"><p>(주)글꼴 Type<br>한글: Latin 24시</p><code>font-family: "Allo", "Pretendard"</code></div>
+  <div><p>(주)글꼴 Type<br>한글: Latin 24시</p><code>font-family: "{{FAMILY}}"</code></div>
+</div></section>
+<section id="cards"><div class="three" id="three"></div></section>
+<section id="social"><p class="big">{{KOREAN}}<br>{{FAMILY}}</p><div class="row" id="social-weights"></div></section>
+<script>
+const cell = (style, text, tag) => `<span style='${style}'><b>${text}</b><small>${tag}</small></span>`;
+weights.innerHTML = [100, 200, 300, 400, 500, 600, 700, 800, 900].map(w => cell(`font-weight:${w}`, "글g", w)).join("");
+round.innerHTML = [0, 25, 50, 75, 100].map(r => cell(`font-variation-settings:"ROND" ${r}`, "모서리", `ROND ${r}`)).join("");
+document.getElementById("social-weights").innerHTML = [100, 200, 300, 400, 500, 600, 700, 800, 900].map(w => `<b style="font-weight:${w}">글g</b>`).join("");
+three.innerHTML = [[0, 2], [50, 14], [100, 26]].map(([r, radius]) => `<div><div class="card" style='border-radius:${radius}px;font-variation-settings:"ROND" ${r}'><h4>7월 이용 요금<i>Plan B</i></h4><em>₩12,800</em><ul><li><span>통화 120분</span><span>4,300원</span></li><li><span>데이터 8.5GB</span><span>7,300원</span></li><li><span>서비스 이용료</span><span>1,200원</span></li><li><span>설정 -> 알림 (3)</span><span>9:30~18:00</span></li></ul></div><small>ROND ${r}</small></div>`).join("");
+const pairs = [
+  ["calt", "시간: 3시~5시", '"calt" 0,"rclt" 0', "normal"],
+  ["clig", "로그인 -> 홈 => 끝", '"clig" 0,"calt" 0', "normal"],
+  ["calt", "1920x1080", '"calt" 0', "normal"],
+  ["tnum", "1,110.17<br>9,858.40", null, '"tnum" 1'],
+  ["frac", "1/2 3/4 15/16", '"frac" 0', '"frac" 1'],
+  ["ss02", "Il1 O0 일이", "normal", '"ss02" 1'],
+  ["ss01", "banana", "normal", '"ss01" 1'],
+  ["ss03", "2469", "normal", '"ss03" 1'],
+  ["ss13", "①②③ ⓪", "normal", '"ss13" 1'],
+];
+grid.innerHTML = pairs.map(([tag, text, off, on]) => `<div><small>${tag}</small>${off === null ? "" : `<p style='font-feature-settings:${off}'>${text}</p>`}<p style='font-feature-settings:${on};color:var(--fg)'>${text}</p></div>`).join("");
+const q = new URLSearchParams(location.search);
+document.getElementById(q.get("of") || "type").classList.add("on");
+document.documentElement.classList.toggle("dark", q.has("dark"));
+</script>

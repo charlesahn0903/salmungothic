@@ -1,0 +1,50 @@
+FONTLOG for {{FAMILY}} ({{KOREAN}})
+{{LINE}}
+
+This file describes the {{FAMILY}} Font Software: what it is made from, what was changed, and the history of its releases.
+It should be distributed along with the fonts and any derivative works.
+
+
+BASIC FONT INFORMATION
+
+{{FAMILY}} is an unofficial typeface family that combines the Latin and basic Cyrillic of Allo with Hangul, Hanja and other glyphs
+derived from Pretendard and Pretendard JP, matched to the Latin in size, weight, vertical position and corner roundness.
+It is not made, reviewed or endorsed by the authors of those fonts.
+
+  {{TOTAL}} characters: {{HANGUL}} Hangul syllables, {{HANJA}} Hanja, Latin, Greek, Cyrillic, kana, punctuation and symbols.
+  Variable font with three axes (wght 100-900, opsz 9-32, ROND 0-100) and nine static weights with obliques (opsz 14, ROND 50).
+
+
+SOURCES AND CHANGES
+
+{{SOURCES}}
+
+  - Allo: every glyph of the variable font (Latin, basic Cyrillic, some phonetic letters, theta and pi, punctuation and symbols) is kept
+    unchanged at every axis position, and so are Allo's OpenType features and kerning.
+    Defaults that differ from Allo in Latin-only text (calt, rclt, clig): brackets, quotes, guillemets and * sit at Hangul height,
+    and so do dashes, colons, @, math signs, bullets and arrows unless a lowercase letter is next to them. Beside capitals and
+    figures Allo's own raised forms are kept. An x between figures becomes a multiplication sign, and more typed arrows are
+    replaced, such as ==> and --->.
+    Added: overlap flags, position alternates of {{RAISED}} punctuation marks and symbols for Hangul text, and glyphs composed from Allo's
+    letters and accents. The feature ss05 (Round dots) was extended to the added glyphs.
+  - Pretendard, Pretendard JP: glyph outlines were scaled (Hangul and Hanja to 0.94 of the original ratio to Latin), shifted, matched to
+    Allo's stem weights, extended to a heavier Black, cleaned where contours misaligned, and rounded along Allo's roundness axis.
+    Among the letters, side bearings, tails, crossbars, stroke ends and the change over the optical size axis were matched to Allo's.
+    Kerning, mark positioning and OpenType features that Allo lacks were carried over. Hanja use the Korean forms by default.
+    Variation sequences of Hanja are kept where the font has the variant. The combining marks U+030B and U+0326 are Allo's drawings.
+  - Feature numbers: where Allo and Pretendard use the same number for different things, Allo's meaning is kept.
+    Pretendard's numbers change as follows: {{MOVES}}.
+    Pretendard's ss05 (punctuation at Hangul height) is always on instead.
+  - Static fonts: instances of the variable font at opsz 14 and ROND 50 with overlapping contours merged. The obliques are the same
+    drawings slanted by 9 degrees, as in Allo; Hangul and Hanja slant with the Latin. In the OTF files, Allo's glyphs are the outlines
+    and hints of Allo's own static fonts, and the other glyphs are converted from the TrueType outlines without hints.
+
+
+CHANGELOG
+
+{{CHANGELOG}}
+
+
+ACKNOWLEDGEMENTS
+
+{{CREDITS}}

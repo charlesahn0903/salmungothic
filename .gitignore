@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+sources/
+build/
+dist/
+specimens/*.html
+!specimens/template.html
+!specimens/draft.html
+.DS_Store

@@ -1,0 +1,42 @@
+/* 시험 페이지 공용 모양(색·머리줄·조절 막대·단추). scripts/build_specimens.py가 각 틀의 공용 CSS 자리 표시에 넣는다. */
+:root {
+  color-scheme: light dark;
+  /* 글자는 바탕과 4.5:1, 컨트롤의 테두리 · 막대(--edge)는 3:1 이상. --line은 나누는 줄이라 옅게 둔다 */
+  --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --faint: #737378; --line: #e8e8ea; --edge: #8a8a90; --panel: #f7f7f8;
+  --accent: #2f6fde; --on-accent: #ffffff;
+  --g-base: #d8483f; --g-x: #2f6fde; --g-cap: #11937e; --g-hg: #9b6bd0;
+  --ui: system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618; --fg: #ececee; --muted: #9c9ca3; --faint: #8a8a91; --line: #2b2b2f; --edge: #6c6c72; --panel: #1f1f22;
+    --accent: #5d8ff0; --on-accent: #0f1115;
+    --g-base: #f06a62; --g-x: #5d8ff0; --g-cap: #3cc2a8; --g-hg: #b98ce8;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 13px/1.4 var(--ui); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+
+header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 20px; }
+.bar + .bar { padding-top: 0; }
+h1 { font-size: 15px; font-weight: 600; margin: 0 auto 0 0; }
+.ctl { display: flex; align-items: center; gap: 8px; height: 28px; }
+.ctl label { color: var(--muted); }
+.ctl output { min-width: 2.6em; font-variant-numeric: tabular-nums; text-align: right; }
+.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 6px; overflow: hidden; height: 28px; }
+.seg button, .btn { font: inherit; color: var(--fg); background: var(--panel); border: 0; height: 28px; padding: 0 10px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--edge); }
+.btn { border: 1px solid var(--edge); border-radius: 6px; }
+.seg button[aria-pressed="true"], .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; width: 132px; height: 28px; background: transparent; margin: 0; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--edge); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--accent); border: 0; }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--edge); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 0; }
+input[type=range]:disabled { opacity: .35; cursor: default; }
+

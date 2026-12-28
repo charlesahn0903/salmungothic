@@ -1,0 +1,7 @@
+Salmun Project Authors
+======================
+
+The copyright notice "Copyright … The Salmun Project Authors" in OFL.txt refers to the people listed here.
+The authors of the fonts that Salmun is made from are listed in FONTLOG.txt, and their copyright notices are in OFL.txt.
+
+  daybreaker
