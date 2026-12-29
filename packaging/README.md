@@ -3,8 +3,8 @@
 # {{KOREAN}}
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/type-dark.png">
-  <img src="images/type.png" width="800" alt="{{KOREAN}} 미리보기">
+  <source media="(prefers-color-scheme: dark)" srcset="{{URL}}/raw/main/images/type-dark.png">
+  <img src="{{URL}}/raw/main/images/type.png" width="800" alt="{{KOREAN}} 미리보기">
 </picture>
 
 {{KOREAN}}({{FAMILY}})은 한글과 라틴 문자가 자연스럽게 어울리는 둥근 고딕입니다. [Allo](https://github.com/joshpuckett/allo)의 라틴 문자에 [Pretendard](https://github.com/orioncactus/pretendard)의 한글과 한자를 더하고, 크기와 굵기, 높이, 모서리의 둥글기를 하나로 맞췄습니다.
@@ -26,8 +26,8 @@
 라틴 글꼴과 한글 글꼴을 `font-family`로 함께 사용하면 글자의 크기와 높이, 문장 부호의 위치가 어긋나기 쉽습니다. {{KOREAN}}은 하나의 글꼴 안에서 이를 모두 맞췄기 때문에 따로 보정하지 않아도 됩니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/why-dark.png">
-  <img src="images/why.png" width="800" alt="왼쪽은 Allo와 Pretendard를 함께 사용한 글, 오른쪽은 {{KOREAN}}만 사용한 글">
+  <source media="(prefers-color-scheme: dark)" srcset="{{URL}}/raw/main/images/why-dark.png">
+  <img src="{{URL}}/raw/main/images/why.png" width="800" alt="왼쪽은 Allo와 Pretendard를 함께 사용한 글, 오른쪽은 {{KOREAN}}만 사용한 글">
 </picture>
 
 ### 둥글기 조절
@@ -35,8 +35,8 @@
 가변 글꼴의 `ROND` 축으로 모서리를 각지게 하거나 둥글게 할 수 있습니다. 라틴 문자뿐만 아니라 한글과 한자에도 함께 적용됩니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/cards-dark.png">
-  <img src="images/cards.png" width="800" alt="둥글기 0, 50, 100을 적용한 요금 안내 카드">
+  <source media="(prefers-color-scheme: dark)" srcset="{{URL}}/raw/main/images/cards-dark.png">
+  <img src="{{URL}}/raw/main/images/cards.png" width="800" alt="둥글기 0, 50, 100을 적용한 요금 안내 카드">
 </picture>
 
 ### 지원 문자
@@ -156,8 +156,8 @@ body {
 화살표 합자, 고정폭 숫자, 분수, 혼동하기 쉬운 글자의 구분 등을 지원합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/features-dark.png">
-  <img src="images/features.png" width="800" alt="OpenType 기능을 적용하기 전과 후">
+  <source media="(prefers-color-scheme: dark)" srcset="{{URL}}/raw/main/images/features-dark.png">
+  <img src="{{URL}}/raw/main/images/features.png" width="800" alt="OpenType 기능을 적용하기 전과 후">
 </picture>
 
 웹에서는 `font-feature-settings`로 기능을 켜거나 끕니다.

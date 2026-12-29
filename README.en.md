@@ -3,8 +3,8 @@
 # Salmun
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/type-dark.png">
-  <img src="images/type.png" width="800" alt="Salmun preview">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/type-dark.png">
+  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/type.png" width="800" alt="Salmun preview">
 </picture>
 
 Salmun (삶은고딕) is a rounded sans-serif in which Korean and Latin sit naturally together. It adds the Hangul and Hanja of [Pretendard](https://github.com/orioncactus/pretendard) to the Latin of [Allo](https://github.com/joshpuckett/allo), and matches them in size, weight, height and roundness.
@@ -24,8 +24,8 @@ Shapes and widths may change before version 1.0.0.
 When you pair a Latin font with a Korean one in `font-family`, their sizes, heights and punctuation rarely line up. Salmun matches all of them within a single font, so there is nothing left to adjust.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/why-dark.png">
-  <img src="images/why.png" width="800" alt="Left: Allo and Pretendard used together. Right: Salmun alone">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/why-dark.png">
+  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/why.png" width="800" alt="Left: Allo and Pretendard used together. Right: Salmun alone">
 </picture>
 
 ### Adjustable roundness
@@ -33,8 +33,8 @@ When you pair a Latin font with a Korean one in `font-family`, their sizes, heig
 The `ROND` axis of the variable font takes corners from sharp to round. It applies to Hangul and Hanja as well as Latin.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/cards-dark.png">
-  <img src="images/cards.png" width="800" alt="A bill set at roundness 0, 50 and 100">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/cards-dark.png">
+  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/cards.png" width="800" alt="A bill set at roundness 0, 50 and 100">
 </picture>
 
 ### Character set
@@ -125,7 +125,7 @@ The obliques are fixed at optical size 14 and roundness 50.
 
 This is how much font data one page downloads.
 
-| Package | Preamble of the Korean constitution (433 characters) | Korean README (7,801 characters) |
+| Package | Preamble of the Korean constitution (433 characters) | Korean README (8,249 characters) |
 |---|---|---|
 | `salmun-static` (one weight) | 176KB | 384KB |
 | `salmun` | 627KB | 1.3MB |
@@ -153,8 +153,8 @@ Optical size follows the font size automatically. It does not change the shapes 
 Typed arrows, tabular figures, fractions, easily confused characters told apart, and more.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/features-dark.png">
-  <img src="images/features.png" width="800" alt="Text before and after applying OpenType features">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/features-dark.png">
+  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/features.png" width="800" alt="Text before and after applying OpenType features">
 </picture>
 
 On the web, turn features on or off with `font-feature-settings`.

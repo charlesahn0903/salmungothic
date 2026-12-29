@@ -159,6 +159,8 @@ def repo(release=False):
             own += [f"dist/repo/{name}:{i}: 개인 정보가 있다"] if str(Path.home()) in row or any(w.lower() in low.lower() for w in mine) else []      # 만든 쪽의 이름이 집 폴더와 같아도 경로는 걸러야 한다
             bad += [f"dist/repo/{name}:{i}: 긴 줄표가 있다"] if re.search("[\u2014\u2013]", row) and name.endswith((".md", ".txt", ".yml")) else []
             bad += [f"dist/repo/{name}:{i}: 담지 않는 문서나 폴더를 가리킨다"] if INNER.search(row) and not name.endswith("package_allo.py") else []
+            bad += [f"dist/repo/{name}:{i}: 그림의 주소가 전체 주소가 아니다(GitHub 앱처럼 상대 주소를 풀지 않는 곳에서는 그림이 나오지 않는다)"] if re.search(r"(?:src|srcset)=\"(?!https?:|\{\{)", row) and name.endswith(".md") else []
+            bad += [f"dist/repo/{name}:{i}: 저장소에 없는 파일 {t}" for t in re.findall(re.escape(identity.URL + "/raw/main/") + r"([^)#\s\"]+)", row) if t not in items]
             bad += [f"dist/repo/{name}:{i}: 끊긴 링크 {t}" for t in re.findall(r"(?:\]\(|src=\"|srcset=\")(?!https?:|#|\()([^)#\s\"]+)", row) if name.endswith(".md") and os.path.normpath(os.path.join("" if name.startswith("packaging/") else os.path.dirname(name), t)) not in items and "{{" not in t]      # 틀은 저장소의 맨 위에서 읽힌다(npm 누리집도 README의 링크를 저장소의 맨 위에서 찾는다)
     if REPO.exists():
         shutil.rmtree(REPO)
