@@ -212,6 +212,7 @@ def edge_dots(font):
     letter = B.glyphs_like(font, lambda c: U.category(chr(c))[0] in "LN")
     gsub, hangul = font["GSUB"].table, cm[0xAC00]
     lookups, near = gsub.LookupList.Lookup, []
+    own = len(lookups)
     is_dots = lambda st: getattr(st, "InputCoverage", None) and set(st.InputCoverage[0].glyphs) <= set(dots)  # noqa: E731
     for lk in [lk for lk in lookups if any(is_dots(getattr(st, "ExtSubTable", st)) for st in lk.SubTable)]:
         near.append(len(lookups))
@@ -260,8 +261,9 @@ def edge_dots(font):
                 ls = r.Script.DefaultLangSys
                 ls.FeatureIndex = [i for i in ls.FeatureIndex if recs[i].Feature is not was]
                 ls.FeatureCount = len(ls.FeatureIndex)
-    last = {i for r in recs if r.FeatureTag == B.extra_layout.ROUND_TAG for i in r.Feature.LookupListIndex}      # 둥근 점(ss05)은 늘 맨 끝에 돈다(extra_layout.RoundDots). 먼저 돌면 위의 규칙이 …을 알아보지 못해 한글 옆에서도 낮게 남는다
-    B.extra_layout.reorder(font, [i for i in range(len(lookups)) if i not in last] + sorted(last))
+    # 본래의 늘 켜진 규칙이 끝나는 자리에 끼운다: 올린 부호를 되돌리는 것(LOW) · 가운데 말줄임표(cv12) · 둥근 점(ss05)은 그 뒤에 돈다. 맨 끝에 두면 LOW가 되돌린 …이 다시 올라가고, ss05가 바꾼 …을 위의 규칙이 알아보지 못한다
+    at = min(i for r in recs if r.FeatureTag == B.extra_layout.LOW for i in r.Feature.LookupListIndex)
+    B.extra_layout.reorder(font, [*range(at), *range(own, len(lookups)), *range(at, own)])
 
 
 def odd_dots(file):
@@ -271,8 +273,9 @@ def odd_dots(file):
     want = [("Hang", "…", True), ("Hang", "◌…", True), ("Hang", "…◌", True), ("Hang", "…and", False), ("Hani", "◌…", True), ("Hira", "…", True), ("Latn", "…", False), ("Latn", "◌…", False), ("Latn", "end…", False),
             ("Cyrl", "◌…", False), ("Grek", "◌…", False), ("Zyyy", "…", False)] if V.HB else []
     out = []
-    for script, text, high in want:
-        for more in ("", B.extra_layout.ROUND_TAG):      # 둥근 점을 켜도 높이는 같아야 한다
+    for script, text, want_high in want:
+        for more in ("", B.extra_layout.ROUND_TAG, B.extra_layout.LOW, f"{B.extra_layout.LOW},cv12"):      # 둥근 점을 켜도 높이는 같아야 한다. 부호를 되돌리는 기능을 켜면 어디서나 낮고, 가운데 말줄임표(cv12)를 함께 고르면 어디서나 높다
+            high = "cv12" in more or want_high and B.extra_layout.LOW not in more
             r = subprocess.run(["hb-shape", "--no-positions", "--no-clusters", f"--features={more}", f"--script={script}", f"--text={text}", str(file)], capture_output=True, text=True, check=True).stdout
             out += [f"말줄임표의 높이가 다르다({' '.join(filter(None, (script, more)))} {text!r}): {r.strip()}"] if (".hang" in r) != high else []
     return out
@@ -605,7 +608,7 @@ def check(kind, pool):
             bad += [f"{name}: 먼저 쓰이는 묶음이 다른 그림으로 그릴 글자 {len({c for c, _ in off})}자({' '.join(f'U+{c:04X}' for c in sorted({c for c, _ in off})[:8])})"] if off else []
             bad += [f"{name}: 굵기마다 묶음이나 차례가 다르다"] if any(o != one for o in others) else []
         head = css[:css.find("*/")] if css.startswith("/*!") else ""
-        if any(n not in head for n in [*identity.notices(), f"{identity.FAMILY} {identity.version()} "]):
+        if any(n not in head for n in [*identity.notices(), f"{identity.FAMILY} {identity.version()}:"]):
             bad.append(f"{name}: 머리의 저작권 줄이나 판이 다르다")
         if any(t not in head for t in credit()) != ("unicode-range:" not in css):
             bad.append(f"{name}: 글자 묶음 정의의 출처가 빠졌거나, 나누지 않은 CSS에 적혀 있다")

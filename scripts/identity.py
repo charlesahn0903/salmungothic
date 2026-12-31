@@ -45,7 +45,7 @@ CLEAR_DAYS = 92                    # 조회한 날에서 이만큼 지나 공개
 MAKER = "daybreaker"               # 만든 쪽의 이름(이름표 8번, AUTHORS.txt, npm의 author)
 URL = "https://github.com/charlesahn0903/salmungothic"      # 저장소 주소(이름표 11 · 12번, 저작권 줄). 끝에 /를 붙이지 않는다
 YEAR = 2026                        # 우리 저작권 줄의 연도: 첫 공개 연도
-DATE = "2026-12-28"                # 이 판을 공개하는 날(YYYY-MM-DD). 비어 있으면 아직 공개하지 않은 판이다
+DATE = "2026-12-31"                # 이 판을 공개하는 날(YYYY-MM-DD). 비어 있으면 아직 공개하지 않은 판이다
 SITE = ""                          # 시험 페이지(dist/site)를 올린 주소. 적으면 안내 문서의 맨 위에 링크가 나온다. 비어 있어도 공개할 수 있다
 ON_NPM = False                     # npm에 올렸는가. 올리기 전에는 안내 문서가 CDN과 npm 대신 직접 올려 쓰는 법을 적고, 꾸러미의 package.json은 잘못 올라가지 않게 private로 둔다
 CODE_LICENSE = "MIT"               # 공개 저장소에서 글꼴이 아닌 것(스크립트 · 시험 페이지 · 문서와 그림의 틀 · 측정값)의 라이선스(예: "MIT"). 전문은 packaging/LICENSE-<이 이름>.txt에 둔다. 글꼴의 라이선스(OFL)와는 따로다
@@ -62,7 +62,7 @@ NAME_MAX = 31                                        # 윈도우(GDI)가 글꼴 
 LONGEST = "Display ExtraLight"                       # 가변 글꼴의 굵기 이름 가운데 가장 긴 것(problems가 글꼴의 이름과 견준다). 윈도우는 '가족 이름 + 굵기 이름'으로 부르므로 FAMILY는 빈칸까지 9자를 넘을 수 없다
 STYLES = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
 SLANT = 9                          # 기울임 글꼴의 각도(도). Allo의 기울임과 같다
-VERSION = 0.100                    # 글꼴의 판(head.fontRevision). 0.100이 0.1.0이다. 저장소의 태그 · npm의 판도 여기서 나온다(유의적 버전: 고장 나게 바뀌면 첫째 수, 더해지면 둘째 수, 고치기만 하면 셋째 수)
+VERSION = 0.200                    # 글꼴의 판(head.fontRevision). 0.200이 0.2.0이다. 저장소의 태그 · npm의 판도 여기서 나온다(유의적 버전: 고장 나게 바뀌면 첫째 수, 더해지면 둘째 수, 고치기만 하면 셋째 수)
 AVOID = ("Allo", "Inter", "Noto", "M PLUS", "Mplus", "알로", "인터", "노토", "본고딕", "프리텐다드")      # 예약 이름은 아니지만 원본과 혼동되므로 쓰지 않는 이름
 EN, KO = 0x409, 0x412                                # 이름표의 언어: 영어(미국) · 한국어
 NAME_IDS = ",".join(map(str, (*range(15), 16, 17, 25)))      # 글꼴을 자를 때(hb-subset) 남기라고 하는 이름표의 번호. 256번 뒤의 이름(기능 · 축 · 자리)은 가리키는 표가 있는 것만 hb-subset이 스스로 남긴다
@@ -151,6 +151,8 @@ LICENSE_NOTE = f"This Font Software is licensed under the SIL Open Font License,
 OURS = f"Copyright {YEAR} The {FAMILY} Project Authors" + (f" ({URL})" if URL else "")
 
 CHANGES = ((version_of(VERSION), DATE or "not released yet", (
+    ("문장 부호를 라틴 문자 높이로 되돌리는 스타일 세트 ss20을 추가했습니다. 글자 모양은 바뀌지 않았습니다.", "Adds the stylistic set ss20, which returns punctuation to its Latin height. No glyph shapes have changed."),)),
+    ("0.1.0", "2026-12-28", (
     ("첫 번째 버전입니다.", "First release."),
     ("Allo 1.2.5의 라틴 문자에 Pretendard 1.3.9의 한글과 한자를 더했습니다.", "Adds the Hangul and Hanja of Pretendard 1.3.9 to the Latin of Allo 1.2.5."),
     ("9가지 굵기와 기울임꼴, 가변 글꼴(굵기, 옵티컬 사이즈, 둥글기)을 지원합니다.", "Nine weights with obliques, and a variable font with weight, optical size and roundness."),
@@ -457,23 +459,6 @@ def wrapped(head, text, width=100):
     return "\n".join(rows)
 
 
-def table(name, pattern):
-    """안내 문서에서 줄이 pattern의 꼴인 표를 뽑는다 [(첫 칸, 둘째 칸)]. 그 표에 꼴이 다른 줄이 하나라도 있으면 멈춘다: 말없이 빠지지 않는다."""
-    for t in re.findall(r"(?:^\|.*\n)+", (TEXTS / name).read_text(encoding="utf-8"), re.M):
-        rows = {row: re.fullmatch(pattern, row) for row in t.splitlines()[2:]}      # 머리줄과 그 아래의 선은 뺀다
-        if any(rows.values()):
-            if not all(rows.values()):
-                raise SystemExit(f"packaging/{name}: 표에서 뽑지 못한 줄이 있다: {[row for row, m in rows.items() if not m]}")
-            return [m.groups() for m in rows.values()]
-    raise SystemExit(f"packaging/{name}: 뽑을 표가 없다: {pattern}")
-
-
-def moves():
-    """Pretendard와 번호가 다른 기능. README.en.md의 표를 한 줄로 옮긴 것으로, FONTLOG.txt가 쓴다. 번호 대신 글을 적은 줄(ss05)은 뺀다."""
-    rows = table("README.en.md", r"\| [^|`]+ \| ((?:`\w{4}` ?)+)\| ((?:`\w{4}` ?)+|[A-Z][a-z ]+)\|")
-    return ", ".join(f"{' and '.join(a.split())} to {' and '.join(b.split())}".replace("`", "") for a, b in rows if "`" in b)
-
-
 def unbold(text):
     """굵은 글씨가 되지 못하는 자리. 마크다운은 닫는 ** 바로 앞이 부호이고 바로 뒤가 글자이면(**이름(Name)**의), 여는 **도 거꾸로 그러면 별표를 그대로 보인다."""
     return [m.group() for m in re.finditer(r"(.?)\*\*([^*\n]+)\*\*(?=(.?))", text)
@@ -497,7 +482,7 @@ def fill(name, only="", **more):
     source = [f"  - {o.name_en or o.name}{f' {o.version}' if o.version else ''} by {o.author_en or o.author}\n    {o.url}\n    {o.use}" for o in ORIGINS]
     terms = [t if name.endswith(".md") else wrapped("  ", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t), 110) for t in (TERMS, TERMS_EN)]
     only += (" site" if SITE else "") + (" npm" if ON_NPM else " host") + (" beta" if VERSION < 1 else "")
-    want = {"FAMILY": FAMILY, "KOREAN": KOREAN, "TERMS": terms[0], "TERMS_EN": terms[1], "SITE": SITE, "MOVES": moves(),
+    want = {"FAMILY": FAMILY, "KOREAN": KOREAN, "TERMS": terms[0], "TERMS_EN": terms[1], "SITE": SITE,
             "CODE_LICENSE": f"[{CODE_LICENSE}](packaging/LICENSE-{CODE_LICENSE}.txt)" if CODE_LICENSE else "(license of the scripts)", "VF": VARIABLE, "PS": PS_FAMILY, "NPM": NPM, "VERSION": version(), "URL": URL or "(repository address)", "LINE": "{{LINE}}",
             "NOTICES": "\n\n".join(notices()), "ORIGINS": "\n".join(parts), "ORIGINS_EN": "\n".join(english), "SOURCES": "\n".join(source),
             "CREDITS": DESIGNERS.replace("; ", ";\n"), "MAKER": MAKER or "(name of the maker)",

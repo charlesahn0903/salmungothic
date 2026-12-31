@@ -192,7 +192,7 @@ def build_site() -> Path:
     return out
 
 
-PICTURES = {"type": (800, 500), "why": (800, 266), "cards": (800, 348), "features": (800, 418), "social": (1280, 640)}      # README의 그림 {이름: 크기(CSS px)}. 두 배로 찍는다. social은 저장소의 주소를 붙였을 때 나오는 그림이라 밝은 바탕 하나를 제 크기로 찍는다
+PICTURES = {"type": (800, 500), "mixed": (800, 266), "cards": (800, 348), "features": (800, 418), "social": (1280, 640)}      # README의 그림 {이름: 크기(CSS px)}. 두 배로 찍는다. social은 저장소의 주소를 붙였을 때 나오는 그림이라 밝은 바탕 하나를 제 크기로 찍는다
 
 
 def pictures(out: Path = ROOT / "dist" / "pictures") -> list[Path]:
@@ -202,13 +202,11 @@ def pictures(out: Path = ROOT / "dist" / "pictures") -> list[Path]:
     with tempfile.TemporaryDirectory() as d:
         text, page = Path(d) / "text.txt", Path(d) / "page.html"
         text.write_text("".join(sorted(set(html))), encoding="utf-8")
-        faces = []
-        for name, file in {"K": src, "A": path(FAMILIES["allo"]["variable"]), "P": path(FAMILIES["pretendard"]["variable"])}.items():      # 뒤의 둘은 이어 쓴 모습을 견주는 그림에만 쓴다
-            font = Path(d) / f"{name}.ttf"
-            subprocess.run(["hb-subset", str(file), f"--text-file={text}", "--layout-features=*", "-o", str(font)], check=True)
-            w = axes(TTFont(font, lazy=True))["wght"]
-            faces.append(f'@font-face{{font-family:{name};src:url(data:font/ttf;base64,{base64.b64encode(font.read_bytes()).decode()});font-weight:{w[0]:g} {w[2]:g}}}')
-        page.write_text(html.replace("/*__FONTFACES__*/", "\n".join(faces)), encoding="utf-8")
+        font = Path(d) / "K.ttf"
+        subprocess.run(["hb-subset", str(src), f"--text-file={text}", "--layout-features=*", "-o", str(font)], check=True)
+        w = axes(TTFont(font, lazy=True))["wght"]
+        face = f'@font-face{{font-family:K;src:url(data:font/ttf;base64,{base64.b64encode(font.read_bytes()).decode()});font-weight:{w[0]:g} {w[2]:g}}}'
+        page.write_text(html.replace("/*__FONTFACES__*/", face), encoding="utf-8")
         for name, size in PICTURES.items():
             for dark in ("", "-dark") if name != "social" else ("",):
                 png = out / f"{name}{dark}.png"

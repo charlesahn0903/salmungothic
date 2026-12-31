@@ -7,7 +7,7 @@
   <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/type.png" width="800" alt="삶은고딕 미리보기">
 </picture>
 
-삶은고딕(Salmun)은 한글과 라틴 문자가 자연스럽게 어울리는 둥근 고딕입니다. [Allo](https://github.com/joshpuckett/allo)의 라틴 문자에 [Pretendard](https://github.com/orioncactus/pretendard)의 한글과 한자를 더하고, 크기와 굵기, 높이, 모서리의 둥글기를 하나로 맞췄습니다.
+삶은고딕(Salmun)은 한글과 라틴 문자가 자연스럽게 어울리는 둥근 고딕입니다. 한글과 한자, 라틴 문자의 크기와 굵기, 높이가 고르고, 모서리의 둥글기를 조절할 수 있습니다.
 
 9가지 굵기와 기울임꼴을 지원하며, 가변 글꼴로도 제공합니다.
 
@@ -21,11 +21,11 @@
 
 ### 한글과 라틴 문자의 조화
 
-라틴 글꼴과 한글 글꼴을 `font-family`로 함께 사용하면 글자의 크기와 높이, 문장 부호의 위치가 어긋나기 쉽습니다. 삶은고딕은 하나의 글꼴 안에서 이를 모두 맞췄기 때문에 따로 보정하지 않아도 됩니다.
+한글과 라틴 문자, 숫자를 섞어 써도 크기와 굵기, 높이가 고르게 보입니다. 괄호와 따옴표, 쌍점 등의 문장 부호도 한글에 맞는 높이에 놓이므로 따로 보정하지 않아도 됩니다. 영문만 사용한다면 [라틴 문자에 맞는 높이](#영문의-문장-부호)로 바꿀 수 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/why-dark.png">
-  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/why.png" width="800" alt="왼쪽은 Allo와 Pretendard를 함께 사용한 글, 오른쪽은 삶은고딕만 사용한 글">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/mixed-dark.png">
+  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/mixed.png" width="800" alt="한글과 라틴 문자, 숫자, 문장 부호를 섞어 쓴 제목과 본문">
 </picture>
 
 ### 둥글기 조절
@@ -45,18 +45,18 @@
 
 ## 설치
 
-[최신 릴리스](https://github.com/charlesahn0903/salmungothic/releases/latest)에서 `Salmun-0.1.0.zip`을 내려받아 압축을 풀고, 사용할 폴더의 글꼴을 설치하세요. 두 글꼴은 이름이 달라 함께 설치할 수 있습니다.
+[최신 릴리스](https://github.com/charlesahn0903/salmungothic/releases/latest)에서 `Salmun-0.2.0.zip`을 내려받아 압축을 풀고, 사용할 폴더의 글꼴을 설치하세요. 두 글꼴은 이름이 달라 함께 설치할 수 있습니다.
 
 | 폴더 | 내용 | 글꼴 이름 |
 |---|---|---|
 | `static` | 굵기별 글꼴(TTF). 문서 작성 등 일반적인 용도에 적합합니다. | 삶은고딕(Salmun) |
 | `variable` | 가변 글꼴(TTF). Figma처럼 가변 글꼴을 지원하는 앱에 적합합니다. | 삶은고딕 VF(Salmun VF) |
 
-OTF가 필요하면 `static` 폴더 대신 `Salmun-otf-0.1.0.zip`의 글꼴을 설치하세요.
+OTF가 필요하면 `static` 폴더 대신 `Salmun-otf-0.2.0.zip`의 글꼴을 설치하세요.
 
 ## 웹폰트
 
-[최신 릴리스](https://github.com/charlesahn0903/salmungothic/releases/latest)에서 `Salmun-web-0.1.0.zip`을 내려받아 사용할 패키지의 폴더를 서버에 올리세요. 아래 예시는 `/fonts/`에 올린 경우입니다. npm과 CDN은 아직 지원하지 않습니다.
+[최신 릴리스](https://github.com/charlesahn0903/salmungothic/releases/latest)에서 `Salmun-web-0.2.0.zip`을 내려받아 사용할 패키지의 폴더를 서버에 올리세요. 아래 예시는 `/fonts/`에 올린 경우입니다. npm과 CDN은 아직 지원하지 않습니다.
 
 | 패키지 | 내용 | `font-family` |
 |---|---|---|
@@ -125,11 +125,11 @@ body {
 
 페이지를 표시할 때 내려받는 글꼴의 용량입니다.
 
-| 패키지 | 대한민국헌법 전문(433자) | README(8,249자) |
+| 패키지 | 대한민국헌법 전문(433자) | README(7,912자) |
 |---|---|---|
-| `salmun-static`(굵기 1개) | 176KB | 384KB |
-| `salmun` | 627KB | 1.3MB |
-| `salmun-rond` | 1.4MB | 2.9MB |
+| `salmun-static`(굵기 1개) | 177KB | 366KB |
+| `salmun` | 628KB | 1.2MB |
+| `salmun-rond` | 1.4MB | 2.8MB |
 
 ### 참고 사항
 
@@ -165,6 +165,18 @@ body {
 }
 ```
 
+여러 기능을 함께 사용하려면 `"tnum" 1, "ss20" 1`처럼 쉼표로 이어 적으세요.
+
+### 영문의 문장 부호
+
+괄호와 따옴표 등의 문장 부호는 한글에 맞춰 일반적인 영문 글꼴보다 조금 높게 놓입니다. 영문만 사용하는 곳에서 `ss20`을 켜면 라틴 문자에 맞는 높이로 내려갑니다. 화살표 합자 등 다른 기능은 그대로 적용됩니다.
+
+```css
+:lang(en) {
+  font-feature-settings: "ss20" 1;
+}
+```
+
 ### 기능 목록
 
 | 기능 | 설명 |
@@ -187,6 +199,7 @@ body {
 | `ss04` | 세로획이 위아래에만 있는 $, ¢ |
 | `ss05` | 둥근 점. 둥글기가 50보다 낮아도 i의 점과 마침표, 쉼표, 따옴표를 둥글게 유지합니다. |
 | `ss06` | 가독성 향상 |
+| `ss20` | 라틴 문자 높이의 문장 부호 |
 | `cv01` `cv13` | 세리프가 있는 1 |
 | `cv14` | 윗획이 평평한 1 |
 | `cv03` | 꼬리가 있는 l |
@@ -209,24 +222,6 @@ body {
 - `letter-spacing`을 지정하면 브라우저가 화살표와 합자를 적용하지 않습니다.
 - Chrome에서는 자간을 지정한 글이나 한글 뒤에 이어지는 숫자에서 x가 ×로 바뀌지 않을 수 있습니다. 이럴 때는 ×를 직접 입력하세요.
 - `a->b`처럼 라틴 문자나 숫자, 문장 부호에 붙여 쓴 화살표는 바뀌지 않습니다.
-- 문장 부호의 높이 맞춤까지 끄려면 `font-feature-settings: "calt" 0, "rclt" 0`을 지정하세요. Safari에서는 적용되지 않습니다.
-
-### Pretendard에서 전환하기
-
-다음 기능은 번호가 다릅니다.
-
-| 기능 | Pretendard | Salmun |
-|---|---|---|
-| 윗획이 평평한 1 | `cv01` | `cv14` |
-| 열린 4 | `cv02` `ss02` | `cv16` |
-| 열린 6 | `cv03` | `cv17` |
-| 열린 9 | `cv04` | `cv18` |
-| 꼬리가 있는 l | `cv05` | `cv03` |
-| 열린 6, 9 | `ss01` | `cv17` `cv18` |
-| 가운데 높이의 쌍점 | `ss03` | `cv15` |
-| 한글에 맞춘 문장 부호 | `ss05` | 항상 적용 |
-
-Pretendard의 `ss16`(아이콘)과 Pretendard JP의 일본 자형 기능(`jp78`, `jp83`, `jp90`, `nlck`)은 지원하지 않습니다.
 
 ## 크레딧
 
@@ -239,7 +234,7 @@ Pretendard의 `ss16`(아이콘)과 Pretendard JP의 일본 자형 기능(`jp78`,
 | [본고딕(Source Han Sans)](https://github.com/adobe-fonts/source-han-sans) | Adobe, 산돌 | Pretendard의 한글과 한자 바탕 |
 | [M PLUS 1p](https://github.com/coz-m/MPLUS_FONTS) | Coji Morishita | Pretendard의 가나 바탕 |
 
-삶은고딕은 위 글꼴을 바탕으로 만든 비공식 글꼴이며, 원저작자와는 관련이 없습니다. 자세한 변경 내용은 [FONTLOG.txt](FONTLOG.txt)에 있습니다.
+삶은고딕은 위 글꼴을 바탕으로 만들었으며, 원저작자와는 관련이 없습니다. 자세한 변경 내용은 [FONTLOG.txt](FONTLOG.txt)에 있습니다.
 
 ## 라이선스
 

@@ -50,14 +50,19 @@ SOURCES AND CHANGES
     Kerning, mark positioning and OpenType features that Allo lacks were carried over. Hanja use the Korean forms by default.
     Variation sequences of Hanja are kept where the font has the variant. The combining marks U+030B and U+0326 are Allo's drawings.
   - Feature numbers: where Allo and Pretendard use the same number for different things, Allo's meaning is kept.
-    Pretendard's numbers change as follows: cv01 to cv14, cv02 and ss02 to cv16, cv03 to cv17, cv04 to cv18, cv05 to cv03, ss01 to cv17 and cv18, ss03 to cv15.
-    Pretendard's ss05 (punctuation at Hangul height) is always on instead.
+    Pretendard's numbers change as follows: cv01 to cv14, cv02 and ss02 to cv16, cv03 to cv17, cv04 to cv18, cv05 to cv03,
+    ss01 to cv17 and cv18, ss03 to cv15. Pretendard's ss05 (punctuation at Hangul height) is always on instead, and the new
+    feature ss20 (Latin-height punctuation) returns those marks to where Allo has them.
+    Not carried over: Pretendard's ss16 (icons) and Pretendard JP's Japanese forms (jp78, jp83, jp90, nlck).
   - Static fonts: instances of the variable font at opsz 14 and ROND 50 with overlapping contours merged. The obliques are the same
     drawings slanted by 9 degrees, as in Allo; Hangul and Hanja slant with the Latin. In the OTF files, Allo's glyphs are the outlines
     and hints of Allo's own static fonts, and the other glyphs are converted from the TrueType outlines without hints.
 
 
 CHANGELOG
+
+  0.2.0 (2026-12-31)
+    - Adds the stylistic set ss20, which returns punctuation to its Latin height. No glyph shapes have changed.
 
   0.1.0 (2026-12-28)
     - First release.

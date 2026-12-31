@@ -7,7 +7,7 @@
   <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/type.png" width="800" alt="Salmun preview">
 </picture>
 
-Salmun (삶은고딕) is a rounded sans-serif in which Korean and Latin sit naturally together. It adds the Hangul and Hanja of [Pretendard](https://github.com/orioncactus/pretendard) to the Latin of [Allo](https://github.com/joshpuckett/allo), and matches them in size, weight, height and roundness.
+Salmun (삶은고딕) is a rounded sans-serif in which Korean and Latin sit naturally together. Hangul, Hanja and Latin are even in size, weight and height, and you can adjust how round the corners are.
 
 It comes in nine weights with obliques, and as a variable font.
 
@@ -21,11 +21,11 @@ Shapes and widths may change before version 1.0.0.
 
 ### Korean and Latin in harmony
 
-When you pair a Latin font with a Korean one in `font-family`, their sizes, heights and punctuation rarely line up. Salmun matches all of them within a single font, so there is nothing left to adjust.
+Hangul, Latin and figures stay even in size, weight and height when you mix them. Punctuation such as brackets, quotes and colons sits at the height of Hangul, so there is nothing left to adjust. For text in English only, you can switch it to [Latin height](#punctuation-in-english-text).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/why-dark.png">
-  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/why.png" width="800" alt="Left: Allo and Pretendard used together. Right: Salmun alone">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/charlesahn0903/salmungothic/raw/main/images/mixed-dark.png">
+  <img src="https://github.com/charlesahn0903/salmungothic/raw/main/images/mixed.png" width="800" alt="A heading and body text that mix Hangul, Latin, figures and punctuation">
 </picture>
 
 ### Adjustable roundness
@@ -45,18 +45,18 @@ Hanja follow the Korean forms. Old Hangul and vertical writing are not supported
 
 ## Install
 
-Download `Salmun-0.1.0.zip` from the [latest release](https://github.com/charlesahn0903/salmungothic/releases/latest), unzip it and install the fonts in the folder you need. The two have different names, so you can install both.
+Download `Salmun-0.2.0.zip` from the [latest release](https://github.com/charlesahn0903/salmungothic/releases/latest), unzip it and install the fonts in the folder you need. The two have different names, so you can install both.
 
 | Folder | Contents | Font name |
 |---|---|---|
 | `static` | One font per weight (TTF), for documents and general use | Salmun |
 | `variable` | Variable font (TTF), for apps that support it, such as Figma | Salmun VF |
 
-If you need OTF, install the fonts in `Salmun-otf-0.1.0.zip` instead of the `static` folder.
+If you need OTF, install the fonts in `Salmun-otf-0.2.0.zip` instead of the `static` folder.
 
 ## Web fonts
 
-Download `Salmun-web-0.1.0.zip` from the [latest release](https://github.com/charlesahn0903/salmungothic/releases/latest) and upload the folder of the package you need to your server. The examples below assume `/fonts/`. Salmun is not on npm or a CDN yet.
+Download `Salmun-web-0.2.0.zip` from the [latest release](https://github.com/charlesahn0903/salmungothic/releases/latest) and upload the folder of the package you need to your server. The examples below assume `/fonts/`. Salmun is not on npm or a CDN yet.
 
 | Package | Contents | `font-family` |
 |---|---|---|
@@ -125,11 +125,11 @@ The obliques are fixed at optical size 14 and roundness 50.
 
 This is how much font data one page downloads.
 
-| Package | Preamble of the Korean constitution (433 characters) | Korean README (8,249 characters) |
+| Package | Preamble of the Korean constitution (433 characters) | Korean README (7,912 characters) |
 |---|---|---|
-| `salmun-static` (one weight) | 176KB | 384KB |
-| `salmun` | 627KB | 1.3MB |
-| `salmun-rond` | 1.4MB | 2.9MB |
+| `salmun-static` (one weight) | 177KB | 366KB |
+| `salmun` | 628KB | 1.2MB |
+| `salmun-rond` | 1.4MB | 2.8MB |
 
 ### Notes
 
@@ -165,6 +165,18 @@ On the web, turn features on or off with `font-feature-settings`.
 }
 ```
 
+To use several features at once, separate them with commas, as in `"tnum" 1, "ss20" 1`.
+
+### Punctuation in English text
+
+Brackets, quotes and other punctuation sit slightly higher than they would in a Latin font, to match Hangul. For text in English only, turn on `ss20` to lower them to Latin height. Arrows and other features keep working.
+
+```css
+:lang(en) {
+  font-feature-settings: "ss20" 1;
+}
+```
+
 ### Feature list
 
 | Feature | Effect |
@@ -187,6 +199,7 @@ On the web, turn features on or off with `font-feature-settings`.
 | `ss04` | $ and ¢ with the stroke only above and below |
 | `ss05` | Round dots. The dots of i, periods, commas and quotes stay round even below roundness 50. |
 | `ss06` | High legibility |
+| `ss20` | Punctuation at Latin height |
 | `cv01` `cv13` | Footed 1 |
 | `cv14` | Flat-flag 1 |
 | `cv03` | Tailed l |
@@ -209,24 +222,6 @@ On the web, turn features on or off with `font-feature-settings`.
 - Browsers do not apply arrows and ligatures when `letter-spacing` is set.
 - In Chrome, x may not become × in text with `letter-spacing` or in figures that follow Hangul. Type × directly in those cases.
 - Arrows typed against Latin letters, figures or punctuation, as in `a->b`, are left as they are.
-- To turn off the height adjustment of punctuation as well, set `font-feature-settings: "calt" 0, "rclt" 0`. Safari ignores this setting.
-
-### Moving from Pretendard
-
-These features have different numbers.
-
-| Feature | Pretendard | Salmun |
-|---|---|---|
-| Flat-flag 1 | `cv01` | `cv14` |
-| Open 4 | `cv02` `ss02` | `cv16` |
-| Open 6 | `cv03` | `cv17` |
-| Open 9 | `cv04` | `cv18` |
-| Tailed l | `cv05` | `cv03` |
-| Open 6 and 9 | `ss01` | `cv17` `cv18` |
-| Vertically centered colon | `ss03` | `cv15` |
-| Punctuation at Hangul height | `ss05` | Always on |
-
-`ss16` (icons) of Pretendard and the Japanese forms of Pretendard JP (`jp78`, `jp83`, `jp90`, `nlck`) are not supported.
 
 ## Credits
 
@@ -239,7 +234,7 @@ These features have different numbers.
 | [Source Han Sans (Noto Sans CJK)](https://github.com/adobe-fonts/source-han-sans) | Adobe, Sandoll Communications | Basis of the Hangul and Hanja in Pretendard |
 | [M PLUS 1p](https://github.com/coz-m/MPLUS_FONTS) | Coji Morishita | Basis of the kana in Pretendard |
 
-Salmun is an unofficial font based on the fonts above and is not affiliated with their authors. See [FONTLOG.txt](FONTLOG.txt) for what was changed.
+Salmun is based on the fonts above and is not affiliated with their authors. See [FONTLOG.txt](FONTLOG.txt) for what was changed.
 
 ## License
 

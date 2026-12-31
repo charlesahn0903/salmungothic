@@ -7,7 +7,7 @@
   <img src="{{URL}}/raw/main/images/type.png" width="800" alt="{{FAMILY}} preview">
 </picture>
 
-{{FAMILY}} ({{KOREAN}}) is a rounded sans-serif in which Korean and Latin sit naturally together. It adds the Hangul and Hanja of [Pretendard](https://github.com/orioncactus/pretendard) to the Latin of [Allo](https://github.com/joshpuckett/allo), and matches them in size, weight, height and roundness.
+{{FAMILY}} ({{KOREAN}}) is a rounded sans-serif in which Korean and Latin sit naturally together. Hangul, Hanja and Latin are even in size, weight and height, and you can adjust how round the corners are.
 
 It comes in nine weights with obliques, and as a variable font.
 
@@ -23,11 +23,11 @@ It comes in nine weights with obliques, and as a variable font.
 
 ### Korean and Latin in harmony
 
-When you pair a Latin font with a Korean one in `font-family`, their sizes, heights and punctuation rarely line up. {{FAMILY}} matches all of them within a single font, so there is nothing left to adjust.
+Hangul, Latin and figures stay even in size, weight and height when you mix them. Punctuation such as brackets, quotes and colons sits at the height of Hangul, so there is nothing left to adjust. For text in English only, you can switch it to [Latin height](#punctuation-in-english-text).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="{{URL}}/raw/main/images/why-dark.png">
-  <img src="{{URL}}/raw/main/images/why.png" width="800" alt="Left: Allo and Pretendard used together. Right: {{FAMILY}} alone">
+  <source media="(prefers-color-scheme: dark)" srcset="{{URL}}/raw/main/images/mixed-dark.png">
+  <img src="{{URL}}/raw/main/images/mixed.png" width="800" alt="A heading and body text that mix Hangul, Latin, figures and punctuation">
 </picture>
 
 ### Adjustable roundness
@@ -168,6 +168,18 @@ On the web, turn features on or off with `font-feature-settings`.
 }
 ```
 
+To use several features at once, separate them with commas, as in `"tnum" 1, "ss20" 1`.
+
+### Punctuation in English text
+
+Brackets, quotes and other punctuation sit slightly higher than they would in a Latin font, to match Hangul. For text in English only, turn on `ss20` to lower them to Latin height. Arrows and other features keep working.
+
+```css
+:lang(en) {
+  font-feature-settings: "ss20" 1;
+}
+```
+
 ### Feature list
 
 | Feature | Effect |
@@ -190,6 +202,7 @@ On the web, turn features on or off with `font-feature-settings`.
 | `ss04` | $ and ¢ with the stroke only above and below |
 | `ss05` | Round dots. The dots of i, periods, commas and quotes stay round even below roundness 50. |
 | `ss06` | High legibility |
+| `ss20` | Punctuation at Latin height |
 | `cv01` `cv13` | Footed 1 |
 | `cv14` | Flat-flag 1 |
 | `cv03` | Tailed l |
@@ -212,30 +225,12 @@ On the web, turn features on or off with `font-feature-settings`.
 - Browsers do not apply arrows and ligatures when `letter-spacing` is set.
 - In Chrome, x may not become × in text with `letter-spacing` or in figures that follow Hangul. Type × directly in those cases.
 - Arrows typed against Latin letters, figures or punctuation, as in `a->b`, are left as they are.
-- To turn off the height adjustment of punctuation as well, set `font-feature-settings: "calt" 0, "rclt" 0`. Safari ignores this setting.
-
-### Moving from Pretendard
-
-These features have different numbers.
-
-| Feature | Pretendard | {{FAMILY}} |
-|---|---|---|
-| Flat-flag 1 | `cv01` | `cv14` |
-| Open 4 | `cv02` `ss02` | `cv16` |
-| Open 6 | `cv03` | `cv17` |
-| Open 9 | `cv04` | `cv18` |
-| Tailed l | `cv05` | `cv03` |
-| Open 6 and 9 | `ss01` | `cv17` `cv18` |
-| Vertically centered colon | `ss03` | `cv15` |
-| Punctuation at Hangul height | `ss05` | Always on |
-
-`ss16` (icons) of Pretendard and the Japanese forms of Pretendard JP (`jp78`, `jp83`, `jp90`, `nlck`) are not supported.
 
 ## Credits
 
 {{ORIGINS_EN}}
 
-{{FAMILY}} is an unofficial font based on the fonts above and is not affiliated with their authors. See [FONTLOG.txt](FONTLOG.txt) for what was changed.
+{{FAMILY}} is based on the fonts above and is not affiliated with their authors. See [FONTLOG.txt](FONTLOG.txt) for what was changed.
 
 ## License
 

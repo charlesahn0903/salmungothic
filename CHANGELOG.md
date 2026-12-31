@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (2026-12-31)
+
+- 문장 부호를 라틴 문자 높이로 되돌리는 스타일 세트 ss20을 추가했습니다. 글자 모양은 바뀌지 않았습니다.
+
+**English**
+
+- Adds the stylistic set ss20, which returns punctuation to its Latin height. No glyph shapes have changed.
+
 ## 0.1.0 (2026-12-28)
 
 - 첫 번째 버전입니다.

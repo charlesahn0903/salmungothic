@@ -65,6 +65,7 @@ FRESH = {
     "fwid": ("fwid", None),
     "pwid": ("pwid", None),
 }
+LOW = "ss20"                                         # 한글 높이로 올린 부호를 제자리로 되돌리는 기능(add_late_rules). 두 원본에 없는 우리 것이라 번호가 겹치지 않는 맨 끝에 둔다
 LATE = ("pwid",)                                     # 친 글을 바꾸는 규칙(add_typed) 뒤에 도는 새 기능. 원본에서도 맨 뒤다: 전각으로 친 1ｘ1의 ｘ는 반각이 되어도 곱하기가 되지 않는다
 # Allo의 기능 ← 넓힐 때 규칙을 가져올 Pretendard의 기능(같은 구실)
 GROW = {"case": ("case",), "sups": ("sups",), "subs": ("subs",), "numr": ("numr",), "dnom": ("dnom",),
@@ -654,10 +655,15 @@ def add_rules(font, layout):
 def add_late_rules(font, layout, more=None):
     """한글 높이로 옮긴 글리프를 쓰는 기능(가운데 말줄임표), 다른 모양에서도 도는 첨자 · 전각(SEATS), 모든 다른 모양을 한데 모은 aalt. 옮긴 글리프를 만든 뒤에 부른다.
     소문자 옆에서는 올리지 않는 부호(Layout.eased: 쌍점)는 늘 켜진 규칙이 올린 것만 받는다: 어디서 올릴지는 그 규칙이 이미 정했다.
+    LOW는 늘 켜진 규칙(always_on)이 올린 부호를 모두 올리기 전의 글리프로 되돌린다. 끌 수 없는 규칙을 끄는 길이다: 사파리는 calt · rclt를 CSS로 끄지 못하고, 앱에는 rclt를 끄는 단추가 없다.
+    Allo의 규칙(화살표 · 대문자 옆의 괄호)은 앞에서 이미 돌았으므로 그대로다. 높이를 따로 고른 것(cv15의 쌍점 · cv12의 말줄임표)은 되돌리지 않는다: 하나는 앞에서 다른 글리프로 바꾸고, 하나는 뒤에서 돈다.
     more: 맨 끝에 실으려고 떼어 둔 기능 {기능: [{글리프: 바꾼 글리프} …]}(RoundDots): aalt에는 넣는다."""
     r, count, up = Rules(font, layout), {}, {g: h for h, g in raised(font).items()}
-    for tag, (src, label) in FRESH.items():
-        k = r.single({**{g: h for g, h in layout.pairs((src,)).items() if h.endswith(RAISED)}, **{up[g]: h for g, h in layout.eased(src).items()}})
+    rows = [(tag, {up[g]: h for g, h in layout.eased(src).items()}, label) for tag, (src, label) in FRESH.items()]
+    rows += [(LOW, {h: g for g, h in up.items()}, "Latin-height punctuation")]
+    rows += [(tag, {g: h for g, h in layout.pairs((src,)).items() if h.endswith(RAISED)}, label) for tag, (src, label) in FRESH.items()]
+    for tag, mapping, label in rows:
+        k = r.single(mapping)
         if k is not None:
             has = any(q.FeatureTag == tag for q in font["GSUB"].table.FeatureList.FeatureRecord)
             add_feature(font, "GSUB", tag, [k], None if has else _params(font, tag, label))

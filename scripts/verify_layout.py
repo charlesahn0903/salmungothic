@@ -15,6 +15,7 @@
    이음 글자(tt) 뒤, 위로 올려 쓴 작은 글자(ⁿ) 밑, 쌓은 기호의 자리와, 글자의 끝에 그린 기호가 배열기마다 같은 자리에 오는지 본다(marks_held).
 5. 친 글: 규칙을 켜 둔 그대로 배열해, 문장 부호가 올라가고 내려가는 자리가 Pretendard의 ss05와 같은지(무작위 글), 화살표 · 숫자 사이의 x · 전각 빈칸이 Allo나 Pretendard와 같이 바뀌는지 본다.
    둥근 점(ss05)을 켜도 달라지는 것은 점의 모양뿐이다(round_dots): 글리프마다 짝으로 바뀌고 자리 · 폭 · 높이는 그대로다. 점이 있는데 짝이 없는 글자를 찾는다.
+   올린 부호를 되돌리는 기능(ss20)을 켜면 늘 켜진 규칙이 올린 것만 제자리로 돌아오고, Allo의 글자끼리는 Allo와 똑같다(lowered). 맥의 배열기에서도 같다.
    보이지 않는 글자(U+00AD · U+200B …)는 어느 글자 사이에서도 폭과 그림을 바꾸지 않는다. 피트와 인치(5'10")의 두 부호와 세 가지 붙임표는 높이가 갈리지 않는다.
    옮긴 부호의 높이는 시각 크기 · 결합 기호에 흔들리지 않고 같은 갈래의 부호끼리 갈리지 않으며, 새 글리프의 이름에서 글자가 읽힌다(signs).
    새 글자의 커닝은 바탕이 된 Allo의 글자나 원본과 같고(kerned), 커닝까지 넣어 나란히 놓은 두 그림은 부딪히지 않는다(apart: 띄운 짝은 필요한 만큼만 띄웠다).
@@ -51,7 +52,7 @@ from rounding import _flatten  # noqa: E402
 HB = shutil.which("hb-shape") or shutil.which("hb-shape", path="/opt/homebrew/bin:/usr/local/bin")
 RAISED = L.RAISED
 SPOTS = ("", "wght=100,opsz=32", "wght=900,opsz=9,ROND=100", "wght=600,opsz=20")          # 견주는 자리(빈 것은 기본)
-FEATURES = ("", "case", "tnum", "tnum,ss01,ss02,ss03", "zero", "sups", "subs", "numr", "dnom", "frac", "cv01,cv02,cv03,cv04,cv05", "ss04", "-kern", "-calt,-clig,-liga", "ss05", "ss05,ss01,ss02,case")
+FEATURES = ("", "case", "tnum", "tnum,ss01,ss02,ss03", "zero", "sups", "subs", "numr", "dnom", "frac", "cv01,cv02,cv03,cv04,cv05", "ss04", "-kern", "-calt,-clig,-liga", "ss05", "ss05,ss01,ss02,case", "ss20", "ss20,ss05,case")
 TONGUES = ("bg", "sr", "mk")          # Allo에 제 모양이 있는 키릴 문자의 언어
 GAP = 3             # 옆에 선 기호의 틈이 원본과 달라도 되는 만큼(단위). 틈은 0.5단위까지 재고 점과 자리는 정수로 맞춘다
 OWN = "\u01fa\u01fb\u0390\u03b0\u1fd2\u1fd3\u1fe2\u1fe3"      # Ǻ ǻ ΐ ΰ ῒ ΐ ῢ ΰ. 두 기호를 원본의 그림대로 둔 글자: Ǻ · ǻ는 고리를 일부러 작게 그렸고(extra_glyphs.SMALLER), ϊ · ϋ에 강세를 더한 것은 강세를 두 점 사이에 끼웠다
@@ -1035,6 +1036,45 @@ def _own_kern(allo, allo_file, rows, feats, loc, root):
     return set(range(len(rows))) - bad
 
 
+def lowered(allo, allo_file, built, ours, many=6000):
+    """5-4. 올린 부호를 되돌리는 기능(L.LOW). 켜면 늘 켜진 규칙이 올린 부호만 올리기 전의 글리프가 되고 나머지 글리프와 폭 · 자리는 그대로인가. Allo의 글자만 적은 글은 Allo의 글과 똑같은가(올린 부호를 되돌려 보지 않고 견준다).
+    높이를 따로 고른 것(cv12의 말줄임표 · cv15의 쌍점)은 함께 켜도 남는가. 올린 부호가 하나도 없는 글만 보고 통과하지 않게, 켜기 전에 올라가 있던 곳도 센다."""
+    say, bad, back, part, cm = [], [], L.raised(built), parted(allo, built), built.getBestCmap()
+    signs, rnd = "".join(chr(c) for c, g in sorted(cm.items()) if g in set(back.values()) and not X.private(c)), random.Random(20)
+    pool = list("agnжЖAHЁ0123가힣글漢の ,.!?") * 2 + list(signs)
+    lines = ["".join(rnd.choice(pool) for _ in range(rnd.randint(2, 10))) for _ in range(many)] + [f"가{c}나{c} {c}a{c} H{c}1" for c in signs] + ["(주)글꼴 “한글: Latin” 3시~5시 -> 끝… (hello) \"abc\" don’t 5'10\""]
+    mac = "coretext" in subprocess.run([HB, "--list-shapers"], capture_output=True, text=True).stdout.split()      # 사파리가 쓰는 배열기
+    for script, more, by in (("", "", ""), ("hang", "", ""), ("", "-calt,-clig,-liga", ""), ("", L.ROUND_TAG, ""), ("", "tnum,ss01,ss02", ""), *([("", "", "coretext")] if mac else [])):
+        a, b = (shape(ours, lines, ",".join(v for v in (f, more) if v), "", script, by=by) for f in ("", L.LOW))
+        dots = X.round_map(built) if more == L.ROUND_TAG else {}
+        down = {**back, **{dots[h]: dots.get(g, g) for h, g in back.items() if h in dots}}
+        off = [(l, p, q) for l, p, q in zip(lines, a, b) if [(down.get(g, g), *r) for g, *r in p] != [(g, *r) for g, *r in q]]
+        high, left = sum(g in down for p in a for g, *_ in p), sum(g in down for q in b for g, *_ in q)
+        name = " · ".join(v for v in ("한글 배열기" if script else "", more, "맥의 배열기" if by else "") if v) or "기본"
+        bad += [f"{L.LOW}을 켜면 올린 부호 말고도 달라지는 글 {len(off):,}개({name}): {[(l, [(x, y) for x, y in zip(p, q) if x != y][:3]) for l, p, q in off[:3]]}"] if off else []
+        bad += [f"{L.LOW}을 켜도 올라가 있는 부호 {left}곳({name})"] if left else []
+        bad += [f"{L.LOW}을 켜기 전에 올라간 부호가 없다({name}): 견줄 것이 없다"] if not high else []
+        say.append(f"올린 부호를 되돌리는 기능({L.LOW}, {name}): 글 {len(lines):,}줄에서 올라가 있던 {high:,}곳이 모두 제자리로 돌아오고 나머지는 그대로임 {not off and not left}")
+    acm = allo.getBestCmap()
+    own = [l for l in allo_lines(allo) if all(ord(c) in acm and not U.combining(c) for c in U.normalize("NFC", l))]      # 결합 기호는 일부러 다르게 둔 것(점 없는 ị)이 있어 same_shaping이 따로 본다
+    for loc in SPOTS:
+        off, high = [], 0
+        for l, p, q, r in zip(own, shape(allo_file, own, "", loc), shape(ours, own, L.LOW, loc), shape(ours, own, "", loc)):
+            high += sum(g in back for g, *_ in r)
+            q = [(part.get(g, g), *v) for g, *v in q]
+            if p != q:
+                off.append((l, [(x, y) for x, y in zip(p, q) if x != y][:3]))
+        bad += [f"{L.LOW}을 켜도 Allo와 다른 글 {len(off):,}개({loc or '기본'}): {off[:4]}"] if off or not high else []
+        say.append(f"Allo의 글자만 적은 글 {len(own):,}줄({loc or '기본'})에 {L.LOW}을 켜면 Allo와 글리프 · 폭 · 자리가 같음 {not off}: 켜기 전에 올라가 있던 곳 {high:,}")
+    text = ["가…나 end… 3시: 끝"]
+    plain, chosen_ = ({f: [g for g, *_ in shape(ours, text, f)[0] if g.split(".")[0] in ("ellipsis", "colon")] for f in fs} for fs in (("", L.LOW), (L.LOW + ",cv12", L.LOW + ",cv15")))
+    want = {L.LOW + ",cv12": ["ellipsis.hang", "ellipsis.hang", "colon"], L.LOW + ",cv15": ["ellipsis", "ellipsis", "colon.case"]}
+    bad += [f"높이를 따로 고른 부호가 {L.LOW}과 함께 켜면 사라진다: {chosen_}(바란 것 {want})"] if chosen_ != want else []
+    bad += [f"말줄임표 · 쌍점이 기본에서 올라가고 {L.LOW}에서 내려오지 않는다: {plain}"] if plain != {"": ["ellipsis.hang", "ellipsis", "colon.hang"], L.LOW: ["ellipsis", "ellipsis", "colon"]} else []
+    say.append(f"가운데 말줄임표(cv12) · 가운데 쌍점(cv15)은 {L.LOW}과 함께 켜도 남음 {chosen_ == want}")
+    return say, bad
+
+
 def round_dots(allo, allo_file, built, ours, kr, many=4000):
     """5-3. 둥근 점(ss05): 켜면 글리프마다 짝으로 바뀌고 다른 것은 그대로인가. 짝은 폭이 늘 같고 둥근 정도 50 · 100에서 모양도 같은가. 네모 점이 있는데 짝이 없는 글자는 없는가."""
     say, bad, twin, old, cm, theirs_, root = [], [], X.round_map(built), set(allo.getGlyphOrder()), built.getBestCmap(), 0, origin(allo, built)
@@ -1518,7 +1558,7 @@ def apart(allo, allo_file, kr, kr_file, built, ours, new, scale, weights, plan):
     return say, bad, (("커닝이 없으면 부딪히는 글자", list(stuck.items())), ("부딪히는 짝", list(tight.items())), ("필요한 것보다 벌린 짝", sorted(wide_.items(), key=lambda v: -max(r[1] - X.NARROWEST[r[0]] for r in v[1]))))
 
 
-PARTS = ("same_shaping", "typed", "marks_sit", "same_features", "contexts", "against_allo", "marks_level", "marks_ride", "marks_follow", "marks_held", "chosen", "together", "round_dots", "unseen", "signs", "apart", "kerned")      # 오래 걸리는 것부터
+PARTS = ("same_shaping", "typed", "marks_sit", "same_features", "contexts", "against_allo", "marks_level", "marks_ride", "marks_follow", "marks_held", "chosen", "together", "round_dots", "lowered", "unseen", "signs", "apart", "kerned")      # 오래 걸리는 것부터
 
 
 def _run(job):
@@ -1536,6 +1576,8 @@ def _run(job):
         return (*marks_ride(built, ours, allo), ())
     if what == "chosen":
         return (*chosen(TTFont(B.JP_PATH), built, ours), ())
+    if what == "lowered":
+        return (*lowered(allo, allo_file, built, ours), ())
     if what in ("together", "unseen", "round_dots"):
         return (*(together(allo_file, ours, built) if what == "together" else unseen(built, ours) if what == "unseen" else round_dots(allo, allo_file, built, ours, kr)), ())
     if what in ("kerned", "apart", "marks_sit"):

@@ -38,6 +38,7 @@ body {
 [oblique] | `variable.css` | 가변 글꼴과 함께 사용하는 기울임꼴 |
 
 - 한국어 페이지에는 `<html lang="ko">`를 지정하세요. Safari에서 말줄임표의 높이를 한글에 맞추는 데 필요합니다.
+- 영문만 사용하는 곳에서 문장 부호를 라틴 문자 높이에 두려면 `font-feature-settings: "ss20" 1`을 지정하세요.
 [npm] - 주소의 버전은 고정해서 사용하세요. 버전이 섞이면 글자 모양이 서로 다를 수 있습니다.
 [rond] - 둥글기는 `font-variation-settings: "ROND" 100`처럼 0부터 100까지 지정하며, 기본값은 50입니다.
 [fixed] - 둥글기는 50으로 고정되어 있습니다. 조절하려면 `{{NPM}}-rond`를 사용하세요.
@@ -80,6 +81,7 @@ The web font package of [{{FAMILY}}]({{URL}}), a rounded sans-serif in which Kor
 [oblique] | `variable.css` | Obliques for use with the variable font |
 
 - Set `<html lang="ko">` on Korean pages. Safari needs it to match the height of an ellipsis to Hangul.
+- For text in English only, `font-feature-settings: "ss20" 1` puts punctuation at Latin height.
 [npm] - Pin the version in the URL. Mixing versions can give characters different shapes.
 [rond] - Set the roundness from 0 to 100, as in `font-variation-settings: "ROND" 100`. The default is 50.
 [fixed] - Roundness is fixed at 50. To change it, use `{{NPM}}-rond`.
@@ -95,7 +97,7 @@ The web font package of [{{FAMILY}}]({{URL}}), a rounded sans-serif in which Kor
 
 {{TERMS_EN}}
 
-{{FAMILY}} is an unofficial font based on the fonts below and is not affiliated with their authors.
+{{FAMILY}} is based on the fonts below and is not affiliated with their authors.
 
 {{ORIGINS_EN}}
 
